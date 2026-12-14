@@ -34,7 +34,10 @@ The execution, experiment inclusion, and temporal extension for the 3D ozone pip
   Controls whether future projection pathways pass `--ext` to tile 2100 concentrations to 2151:
     * `'h': True` (Produces `${ESM_SM_EXT_OZONE_SAVE_FILENAME['h']}`)
     * `'hl': True` (Produces `${ESM_SM_EXT_OZONE_SAVE_FILENAME['hl']}`)
+    * `'l': True` (Produces `${ESM_SM_EXT_OZONE_SAVE_FILENAME['l']}`)
+    * `'ln': True` (Produces `${ESM_SM_EXT_OZONE_SAVE_FILENAME['ln']}`)
     * `'m': True` (Produces `${ESM_SM_EXT_OZONE_SAVE_FILENAME['m']}`)
+    * `'ml': True` (Produces `${ESM_SM_EXT_OZONE_SAVE_FILENAME['ml']}`)
     * `'vl': True` (Produces `${ESM_SM_EXT_OZONE_SAVE_FILENAME['vl']}`)
 * **Upstream Scripts Branching:** Clones the UKESM toolchain from `${GIT_ORG_URL}/${GIT_OZONE_SCRIPTS_REPO}.git` on branch `${GIT_OZONE_SCRIPTS_BRANCH}` (`3-port-cmip7-ozone-code-for-esm16`).
 * **Reference:** See [Suite Configuration & Parameters Reference](../configuration/suite_objects.md) for full object declarations.
@@ -275,9 +278,9 @@ flowchart TD
 > [!NOTE]
 > **Dataflow Architecture:** ScenarioMIP 3D ozone forcing generation uses the same time-series dataflow architecture as the [Historical Experiment (HI)](#hi-dataflow).
 
-### `SM_{h,hl,m,vl}_ukesm_ancil_ozone` & `SM_{h,hl,m,vl}_ancil_ozone`
+### `SM_{h,hl,l,ln,m,ml,vl}_ukesm_ancil_ozone` & `SM_{h,hl,l,ln,m,ml,vl}_ancil_ozone`
 
-Processes future projection ozone across pathways `h`, `hl`, `m`, and `vl`. When extended via `EXTEND_SM_OZONE[SCEN] == True` (`--ext`), the timeline extends from 2100 to 2150.
+Processes future projection ozone across pathways `h`, `hl`, `l`, `ln`, `m`, `ml`, and `vl`. When extended via `EXTEND_SM_OZONE[SCEN] == True` (`--ext`), the timeline extends from 2100 to 2150.
 
 === "Scenario h (High)"
     * **1. Description & Purpose:** Generates future projection 3D ozone concentrations for ScenarioMIP scenario `h`. Stage 1 produces intermediate NetCDF; Stage 2 applies `tile_constant_years` from 2100 to 2151 when `EXTEND_SM_OZONE['h']` is active (`--ext`), outputting `${ESM_SM_EXT_OZONE_SAVE_FILENAME['h']}` (`ozone_h_2022_2150_cmip7.anc`).
@@ -318,12 +321,30 @@ Processes future projection ozone across pathways `h`, `hl`, `m`, and `vl`. When
 
 === "Scenario hl (High-Low)"
     * Dataset: `${CMIP7_SM_OZONE_VERSION['hl']}` (`FZJ-CMIP-ozone-hl-1-0`), `${CMIP7_SM_OZONE_VDATE['hl']}` (`v20260706`), `202201-210012`.
+    * Temperature (`zmta`): `${CMIP7_SM_OZONE_ZMTA_VERSION['hl']}` (`FZJ-CMIP-ozone-hl-1-0`), `${CMIP7_SM_OZONE_ZMTA_VDATE['hl']}` (`v20260706`), `${CMIP7_SM_OZONE_ZMTA_DATE_RANGE}` (`202201-210012`).
     * Produces: `${ESM_SM_EXT_OZONE_SAVE_FILENAME['hl']}` (`ozone_hl_2022_2150_cmip7.anc`, 266 MB, extended via `EXTEND_SM_OZONE['hl'] == True`).
+
+=== "Scenario l"
+    * Dataset: `${CMIP7_SM_OZONE_VERSION['l']}` (`FZJ-CMIP-ozone-l-1-0`), `${CMIP7_SM_OZONE_VDATE['l']}` (`v20260930`), `202201-210012`.
+    * Temperature (`zmta`): `${CMIP7_SM_OZONE_ZMTA_VERSION['l']}` (`FZJ-CMIP-ozone-l-1-0`), `${CMIP7_SM_OZONE_ZMTA_VDATE['l']}` (`v20261029`), `${CMIP7_SM_OZONE_ZMTA_DATE_RANGE}` (`202201-210012`).
+    * Produces: `${ESM_SM_EXT_OZONE_SAVE_FILENAME['l']}` (`ozone_l_2022_2150_cmip7.anc`, 266 MB, extended via `EXTEND_SM_OZONE['l'] == True`).
+
+=== "Scenario ln"
+    * Dataset: `${CMIP7_SM_OZONE_VERSION['ln']}` (`FZJ-CMIP-ozone-ln-1-0`), `${CMIP7_SM_OZONE_VDATE['ln']}` (`v20260930`), `202201-210012`.
+    * Temperature (`zmta`): `${CMIP7_SM_OZONE_ZMTA_VERSION['ln']}` (`FZJ-CMIP-ozone-ln-1-0`), `${CMIP7_SM_OZONE_ZMTA_VDATE['ln']}` (`v20261029`), `${CMIP7_SM_OZONE_ZMTA_DATE_RANGE}` (`202201-210012`).
+    * Produces: `${ESM_SM_EXT_OZONE_SAVE_FILENAME['ln']}` (`ozone_ln_2022_2150_cmip7.anc`, 266 MB, extended via `EXTEND_SM_OZONE['ln'] == True`).
 
 === "Scenario m (Medium)"
     * Dataset: `${CMIP7_SM_OZONE_VERSION['m']}` (`FZJ-CMIP-ozone-m-1-0`), `${CMIP7_SM_OZONE_VDATE['m']}` (`v20260706`), `202201-210012`.
+    * Temperature (`zmta`): `${CMIP7_SM_OZONE_ZMTA_VERSION['m']}` (`FZJ-CMIP-ozone-m-1-0`), `${CMIP7_SM_OZONE_ZMTA_VDATE['m']}` (`v20260706`), `${CMIP7_SM_OZONE_ZMTA_DATE_RANGE}` (`202201-210012`).
     * Produces: `${ESM_SM_EXT_OZONE_SAVE_FILENAME['m']}` (`ozone_m_2022_2150_cmip7.anc`, 266 MB, extended via `EXTEND_SM_OZONE['m'] == True`).
+
+=== "Scenario ml"
+    * Dataset: `${CMIP7_SM_OZONE_VERSION['ml']}` (`FZJ-CMIP-ozone-ml-1-0`), `${CMIP7_SM_OZONE_VDATE['ml']}` (`v20260930`), `202201-210012`.
+    * Temperature (`zmta`): `${CMIP7_SM_OZONE_ZMTA_VERSION['ml']}` (`FZJ-CMIP-ozone-ml-1-0`), `${CMIP7_SM_OZONE_ZMTA_VDATE['ml']}` (`v20261029`), `${CMIP7_SM_OZONE_ZMTA_DATE_RANGE}` (`202201-210012`).
+    * Produces: `${ESM_SM_EXT_OZONE_SAVE_FILENAME['ml']}` (`ozone_ml_2022_2150_cmip7.anc`, 266 MB, extended via `EXTEND_SM_OZONE['ml'] == True`).
 
 === "Scenario vl (Very Low)"
     * Dataset: `${CMIP7_SM_OZONE_VERSION['vl']}` (`FZJ-CMIP-ozone-vl-1-0`), `${CMIP7_SM_OZONE_VDATE['vl']}` (`v20260409`), `202201-210012`.
+    * Temperature (`zmta`): `${CMIP7_SM_OZONE_ZMTA_VERSION['vl']}` (`FZJ-CMIP-ozone-vl-1-0`), `${CMIP7_SM_OZONE_ZMTA_VDATE['vl']}` (`v20260409`), `${CMIP7_SM_OZONE_ZMTA_DATE_RANGE}` (`202201-210012`).
     * Produces: `${ESM_SM_EXT_OZONE_SAVE_FILENAME['vl']}` (`ozone_vl_2022_2150_cmip7.anc`, 266 MB, extended via `EXTEND_SM_OZONE['vl'] == True`).
