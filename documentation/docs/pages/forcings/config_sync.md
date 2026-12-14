@@ -49,7 +49,7 @@ The automated configuration branch lifecycle is governed by parameters in [`rose
 * **Branch Suffix & Prefix Mappings:**
     * `GIT_CONFIG_BRANCH_PRE = {'HI': 'dev', 'PI': 'dev', 'SM': 'pl'}`
     * `GIT_CONFIG_BRANCH_SUF = {'HI': 'historical', 'PI': 'piControl'}`
-    * `GIT_SM_CONFIG_BRANCH_SUF = {'h': 'scen7-h', 'hl': 'scen7-hl', 'm': 'scen7-m', 'vl': 'scen7-vl'}`
+    * `GIT_SM_CONFIG_BRANCH_SUF = {'h': 'scen7-h', 'hl': 'scen7-hl', 'l': 'scen7-l', 'ln': 'scen7-ln', 'm': 'scen7-m', 'ml': 'scen7-ml', 'vl': 'scen7-vl'}`
 * **Reference:** See [Suite Configuration & Parameters Reference](../configuration/suite_objects.md) for full object declarations and [Naming & Configuration Alignment](../experiments/naming_alignment.md) for a complete bidirectional mapping between `CMIP7-Input` acronyms and `access-esm1.6-configs` branch names.
 
 ---
@@ -100,7 +100,7 @@ The automated configuration branch lifecycle is governed by parameters in [`rose
   ```bash
   cd ${CYLC_WORKFLOW_SHARE_DIR}/HI_${GIT_CONFIG_REPO}
   git add atmosphere/namelists
-  git commit -m "Update CMIP7 historical greenhouse gas forcing namelists (1850-2024)"
+  git commit -m "Update CMIP7 historical greenhouse gas forcing namelists (1850-2023)"
   if [ "${GIT_CONFIG_BRANCH_PUSH}" = "true" ]; then
       git push origin gen-${GIT_CONFIG_BRANCH_SUF["HI"]}-${UNIQUE_NAME}
   fi
@@ -110,9 +110,9 @@ The automated configuration branch lifecycle is governed by parameters in [`rose
 
 ## 3. ScenarioMIP Experiment (SM)
 
-The workflow manages independent Git branches for each future projection scenario (`h`, `hl`, `m`, `vl`):
+The workflow manages independent Git branches for each future projection scenario (`h`, `hl`, `l`, `ln`, `m`, `ml`, `vl`):
 
-### `SM_{h,hl,m,vl}_git_clone_checkout`
+### `SM_{h,hl,l,ln,m,ml,vl}_git_clone_checkout`
 * **1. Description & Purpose:** Clones base branch `${GIT_CONFIG_BRANCH_PRE["SM"]}-${GIT_SM_CONFIG_BRANCH_SUF[SCEN]}` (e.g. `pl-scen7-h`), checking out `gen-${GIT_SM_CONFIG_BRANCH_SUF[SCEN]}-${UNIQUE_NAME}`.
 * **2. Execution Command:**  
   ```bash
@@ -123,8 +123,8 @@ The workflow manages independent Git branches for each future projection scenari
   ```
 * **8. Workspace Path:** `${CYLC_WORKFLOW_SHARE_DIR}/SM_${SCEN}_${GIT_CONFIG_REPO}/`.
 
-### `SM_{h,hl,m,vl}_git_commit_push`
-* **1. Description & Purpose:** Commits the future projection greenhouse gas table (`clim_fcg_years = 2022..2150` under `--ext`) into `atmosphere/namelists`.
+### `SM_{h,hl,l,ln,m,ml,vl}_git_commit_push`
+* **1. Description & Purpose:** Commits the future projection greenhouse gas table (`clim_fcg_years = 2022..2151` under `--ext`) into `atmosphere/namelists`.
 * **2. Execution Command:**  
   ```bash
   cd ${CYLC_WORKFLOW_SHARE_DIR}/SM_${SCEN}_${GIT_CONFIG_REPO}

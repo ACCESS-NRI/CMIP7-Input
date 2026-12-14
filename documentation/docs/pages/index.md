@@ -114,7 +114,7 @@ Comprehensive pages covering experiment naming conventions, task execution flows
 * **[Naming & Configuration Alignment](experiments/naming_alignment.md):** Bidirectional mapping between `CMIP7-Input` workflow acronyms and `access-esm1.6-configs` branch names.
 * **[Pre-Industrial Control (PI)](experiments/pre_industrial.md):** Perpetual 1850 climatological forcing suite (12 tasks).
 * **[Historical (HI)](experiments/historical.md):** Time-evolving 1850–2023 historical transient forcing suite (12 tasks).
-* **[ScenarioMIP (SM)](experiments/scenariomip.md):** Future projections across pathways `h`, `hl`, `m`, and `vl`, supporting both standard (to 2100) and extended (to 2150) timelines (46 tasks).
+* **[ScenarioMIP (SM)](experiments/scenariomip.md):** Future projections across pathways `h`, `hl`, `l`, `ln`, `m`, `ml`, and `vl`, supporting both standard (to 2100) and extended (to 2150) timelines (79 tasks).
 * **[AMIP (AM)](experiments/amip.md):** Prescribed sea surface temperature and sea-ice boundary conditions (7 tasks).
 * **[Emission-Driven Experiments (EH & ES)](experiments/emission_driven.md):** Carbon-cycle interactive CO2 emission experiments (5 tasks).
 * **[Paleoclimate / PMIP (PM)](experiments/pmip.md):** Equilibrium paleoclimate ozone boundary conditions.

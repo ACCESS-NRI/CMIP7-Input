@@ -50,7 +50,7 @@ Within each forcing domain, technical specifications are organized hierarchicall
 2. **Experiment Breakdown:** Detailed task profiles sub-grouped by experiment:
     - **Pre-Industrial (`PI`):** Climatological or perpetual 1850 conditions.
     - **Historical (`HI`):** Continuous 1850–2023 transient historical forcings.
-    - **ScenarioMIP (`SM`):** Future projection pathways (`h`, `hl`, `m`, `vl`), supporting standard 2022–2100 timelines and extended 2022–2150 timelines.
+    - **ScenarioMIP (`SM`):** Future projection pathways (`h`, `hl`, `l`, `ln`, `m`, `ml`, `vl`), supporting standard 2022–2100 timelines and extended 2022–2150 timelines.
     - **Emission-Driven (`EH`, `ES`):** Carbon-cycle interactive flux forcings.
     - **AMIP (`AM`):** Prescribed boundary condition experiments.
 

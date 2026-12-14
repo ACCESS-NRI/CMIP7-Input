@@ -32,8 +32,11 @@ The execution, experiment inclusion, and temporal extension for interactive CO2 
 * **Scenario Extension Controls (`EXTEND_SM_CO2`):**  
   Controls whether future emission scenarios pass `--ext` to concatenate 2150 extensions:
     * `'h': True` (Extended to 2150 via `IIASA-IAMC-h-ext-1-1-1`, producing `${ESM_ES_EXT_CO2_SAVE_FILENAME['h']}`)
-    * `'hl': False` (Bounded to 2100, producing `${ESM_ES_CO2_SAVE_FILENAME['hl']}`)
-    * `'m': False` (Bounded to 2100, producing `${ESM_ES_CO2_SAVE_FILENAME['m']}`)
+    * `'hl': True` (Extended to 2150 via `IIASA-IAMC-hl-ext-1-1-1`, producing `${ESM_ES_EXT_CO2_SAVE_FILENAME['hl']}`)
+    * `'l': True` (Extended to 2150 via `IIASA-IAMC-l-ext-1-1-1`, producing `${ESM_ES_EXT_CO2_SAVE_FILENAME['l']}`)
+    * `'ln': True` (Extended to 2150 via `IIASA-IAMC-ln-ext-1-1-1`, producing `${ESM_ES_EXT_CO2_SAVE_FILENAME['ln']}`)
+    * `'m': True` (Extended to 2150 via `IIASA-IAMC-m-ext-1-1-1`, producing `${ESM_ES_EXT_CO2_SAVE_FILENAME['m']}`)
+    * `'ml': True` (Extended to 2150 via `IIASA-IAMC-ml-ext-1-1-1`, producing `${ESM_ES_EXT_CO2_SAVE_FILENAME['ml']}`)
     * `'vl': True` (Extended to 2150 via `IIASA-IAMC-vl-ext-1-1-1`, producing `${ESM_ES_EXT_CO2_SAVE_FILENAME['vl']}`)
 * **Reference:** See [Suite Configuration & Parameters Reference](../configuration/suite_objects.md) for full object declarations.
 
@@ -257,9 +260,9 @@ flowchart TD
 ```
 {% endraw %}
 
-### `ES_{h,hl,m,vl}_ancil_co2`
+### `ES_{h,hl,l,ln,m,ml,vl}_ancil_co2`
 
-Tasks generate future projection CO2 emissions fluxes across scenarios `h`, `hl`, `m`, and `vl`, with automatic extension to 2150 when `--ext` is specified.
+Tasks generate future projection CO2 emissions fluxes across scenarios `h`, `hl`, `l`, `ln`, `m`, `ml`, and `vl`, with automatic extension to 2150 when `--ext` is specified.
 
 === "Scenario h (High)"
     * **1. Description & Purpose:** Generates future surface CO2 emissions fluxes for ScenarioMIP scenario `h` (2022–2150). Combines surface and aircraft emissions, validates extension file availability via `check_aerosol_ext_available`, regrids conservatively to N96, and produces `${ESM_ES_EXT_CO2_SAVE_FILENAME['h']}` (`CO2_fluxes_h_2022_2150_cmip7.anc`).
@@ -292,9 +295,9 @@ Tasks generate future projection CO2 emissions fluxes across scenarios `h`, `hl`
           --dataset-ext-version "${CMIP7_SM_EXT_AEROSOL_VERSION[SCEN]}" \
           # Current: "IIASA-IAMC-h-ext-1-1-1"
           --dataset-ext-vdate "${CMIP7_SM_EXT_AEROSOL_VDATE[SCEN]}" \
-          # Current: "v20260409"
+          # Current: "v20260713"
           --dataset-ext-date-range "${CMIP7_SM_EXT_AEROSOL_DATE_RANGE}" \
-          # Current: "210101-215012"
+          # Current: "210501-250012"
           --dataset-air-ext-version "${CMIP7_SM_EXT_AEROSOL_AIR_VERSION[SCEN]}" \
           # Current: "IIASA-IAMC-h-ext-1-1-2"
           --dataset-air-ext-vdate "${CMIP7_SM_EXT_AEROSOL_AIR_VDATE[SCEN]}" \
@@ -306,7 +309,7 @@ Tasks generate future projection CO2 emissions fluxes across scenarios `h`, `hl`
       ```
     * **3. Input4MIPs Versions & Temporal Metadata:**
         * Surface Base: `${CMIP7_SM_AEROSOL_VERSION['h']}` (`IIASA-IAMC-h-1-1-1`), `${CMIP7_SM_AEROSOL_VDATE['h']}` (`v20260409`), `${CMIP7_SM_AEROSOL_DATE_RANGE}` (`202201-210012`)
-        * Surface Ext: `${CMIP7_SM_EXT_AEROSOL_VERSION['h']}` (`IIASA-IAMC-h-ext-1-1-1`), `${CMIP7_SM_EXT_AEROSOL_VDATE['h']}` (`v20260409`), `${CMIP7_SM_EXT_AEROSOL_DATE_RANGE}` (`210101-215012`)
+        * Surface Ext: `${CMIP7_SM_EXT_AEROSOL_VERSION['h']}` (`IIASA-IAMC-h-ext-1-1-1`), `${CMIP7_SM_EXT_AEROSOL_VDATE['h']}` (`v20260713`), `${CMIP7_SM_EXT_AEROSOL_DATE_RANGE}` (`210501-250012`)
         * Aircraft Base: `${CMIP7_SM_AEROSOL_AIR_VERSION['h']}` (`IIASA-IAMC-h-1-1-2`), `${CMIP7_SM_AEROSOL_AIR_VDATE['h']}` (`v20260624`), `${CMIP7_SM_AEROSOL_DATE_RANGE}` (`202201-210012`)
         * Aircraft Ext: `${CMIP7_SM_EXT_AEROSOL_AIR_VERSION['h']}` (`IIASA-IAMC-h-ext-1-1-2`), `${CMIP7_SM_EXT_AEROSOL_AIR_VDATE['h']}` (`v20260804`), `${CMIP7_SM_EXT_AEROSOL_AIR_DATE_RANGE}` (`210501-250012`)
     * **4. Input4MIPs Directory Path & Filenames:**
@@ -325,13 +328,25 @@ Tasks generate future projection CO2 emissions fluxes across scenarios `h`, `hl`
     * **9. Namelist Updates:** `None (Generates binary ancillary .anc file)`.
 
 === "Scenario hl (High-Low)"
-    * Dataset Versions: Base `IIASA-IAMC-hl-1-1-1` (`v20260327`), Extension `IIASA-IAMC-hl-ext-1-1-1` (`v20260327`).
-    * Produces: `${ESM_ES_CO2_SAVE_FILENAME['hl']}` (`CO2_fluxes_hl_2022_2100_cmip7.anc`, STASH 251, bounded to 2100 as `EXTEND_SM_CO2['hl'] == False`).
+    * Dataset Versions: Base `IIASA-IAMC-hl-1-1-1` (`v20260327`), Extension `IIASA-IAMC-hl-ext-1-1-1` (`v20260713`).
+    * Produces: `${ESM_ES_EXT_CO2_SAVE_FILENAME['hl']}` (`CO2_fluxes_hl_2022_2150_cmip7.anc`, STASH 251, extended to 2150 as `EXTEND_SM_CO2['hl'] == True`).
+
+=== "Scenario l"
+    * Dataset Versions: Base `IIASA-IAMC-l-1-1-1` (`v20260410`), Extension `IIASA-IAMC-l-ext-1-1-1` (`v20260713`).
+    * Produces: `${ESM_ES_EXT_CO2_SAVE_FILENAME['l']}` (`CO2_fluxes_l_2022_2150_cmip7.anc`, STASH 251, extended to 2150 as `EXTEND_SM_CO2['l'] == True`).
+
+=== "Scenario ln"
+    * Dataset Versions: Base `IIASA-IAMC-ln-1-1-1` (`v20260410`), Extension `IIASA-IAMC-ln-ext-1-1-1` (`v20260713`).
+    * Produces: `${ESM_ES_EXT_CO2_SAVE_FILENAME['ln']}` (`CO2_fluxes_ln_2022_2150_cmip7.anc`, STASH 251, extended to 2150 as `EXTEND_SM_CO2['ln'] == True`).
 
 === "Scenario m (Medium)"
-    * Dataset Versions: Base `IIASA-IAMC-m-1-1-1` (`v20260327`), Extension `IIASA-IAMC-m-ext-1-1-1` (`v20260327`).
-    * Produces: `${ESM_ES_CO2_SAVE_FILENAME['m']}` (`CO2_fluxes_m_2022_2100_cmip7.anc`, STASH 251, bounded to 2100 as `EXTEND_SM_CO2['m'] == False`).
+    * Dataset Versions: Base `IIASA-IAMC-m-1-1-1` (`v20260327`), Extension `IIASA-IAMC-m-ext-1-1-1` (`v20260713`).
+    * Produces: `${ESM_ES_EXT_CO2_SAVE_FILENAME['m']}` (`CO2_fluxes_m_2022_2150_cmip7.anc`, STASH 251, extended to 2150 as `EXTEND_SM_CO2['m'] == True`).
+
+=== "Scenario ml"
+    * Dataset Versions: Base `IIASA-IAMC-ml-1-1-1` (`v20260410`), Extension `IIASA-IAMC-ml-ext-1-1-1` (`v20260713`).
+    * Produces: `${ESM_ES_EXT_CO2_SAVE_FILENAME['ml']}` (`CO2_fluxes_ml_2022_2150_cmip7.anc`, STASH 251, extended to 2150 as `EXTEND_SM_CO2['ml'] == True`).
 
 === "Scenario vl (Very Low)"
-    * Dataset Versions: Base `IIASA-IAMC-vl-1-1-1` (`v20260409`), Extension `IIASA-IAMC-vl-ext-1-1-1` (`v20260409`).
+    * Dataset Versions: Base `IIASA-IAMC-vl-1-1-1` (`v20260409`), Extension `IIASA-IAMC-vl-ext-1-1-1` (`v20260713`).
     * Produces: `${ESM_ES_EXT_CO2_SAVE_FILENAME['vl']}` (`CO2_fluxes_vl_2022_2150_cmip7.anc`, STASH 251, extended to 2150 as `EXTEND_SM_CO2['vl'] == True`).

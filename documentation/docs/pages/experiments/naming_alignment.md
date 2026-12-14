@@ -50,13 +50,16 @@ Examples:
 
 ### Scenario Extensions
 
-ScenarioMIP tasks use the `USE_SCEN` dictionary to select among four Fast Track tiers:
+ScenarioMIP tasks use the `USE_SCEN` dictionary to select among seven Fast Track tiers:
 
 | Scenario Key | CMIP7 Tier | Standard Range | Extended Range (`--ext`) |
 | :---: | :--- | :---: | :---: |
 | `h` | High | 2022–2100 | 2022–2150 |
 | `hl` | High-Low | 2022–2100 | 2022–2150 |
+| `l` | Low | 2022–2100 | 2022–2150 |
+| `ln` | Low (negative emissions) | 2022–2100 | 2022–2150 |
 | `m` | Medium | 2022–2100 | 2022–2150 |
+| `ml` | Medium-Low | 2022–2100 | 2022–2150 |
 | `vl` | Very Low | 2022–2100 | 2022–2150 |
 
 ---
@@ -115,7 +118,10 @@ The following table maps every `CMIP7-Input` experiment to its corresponding `ac
 | **`HI`** | `historical` | `dev-historical+concentrations` | `GIT_CONFIG_BRANCH_PRE['HI']`-`GIT_CONFIG_BRANCH_SUF['HI']` = `dev`-`historical` | `gen-historical-${UNIQUE_NAME}` | Prescribed Concentrations |
 | **`SM`** (h) | `scen7-h` | `pl-scen7-h` | `GIT_CONFIG_BRANCH_PRE['SM']`-`GIT_SM_CONFIG_BRANCH_SUF['h']` = `pl`-`scen7-h` | `gen-scen7-h-${UNIQUE_NAME}` | Prescribed Concentrations |
 | **`SM`** (hl) | `scen7-hl` | `pl-scen7-hl` | `GIT_CONFIG_BRANCH_PRE['SM']`-`GIT_SM_CONFIG_BRANCH_SUF['hl']` = `pl`-`scen7-hl` | `gen-scen7-hl-${UNIQUE_NAME}` | Prescribed Concentrations |
+| **`SM`** (l) | `scen7-l` | `pl-scen7-l` | `GIT_CONFIG_BRANCH_PRE['SM']`-`GIT_SM_CONFIG_BRANCH_SUF['l']` = `pl`-`scen7-l` | `gen-scen7-l-${UNIQUE_NAME}` | Prescribed Concentrations |
+| **`SM`** (ln) | `scen7-ln` | `pl-scen7-ln` | `GIT_CONFIG_BRANCH_PRE['SM']`-`GIT_SM_CONFIG_BRANCH_SUF['ln']` = `pl`-`scen7-ln` | `gen-scen7-ln-${UNIQUE_NAME}` | Prescribed Concentrations |
 | **`SM`** (m) | `scen7-m` | `pl-scen7-m` | `GIT_CONFIG_BRANCH_PRE['SM']`-`GIT_SM_CONFIG_BRANCH_SUF['m']` = `pl`-`scen7-m` | `gen-scen7-m-${UNIQUE_NAME}` | Prescribed Concentrations |
+| **`SM`** (ml) | `scen7-ml` | `pl-scen7-ml` | `GIT_CONFIG_BRANCH_PRE['SM']`-`GIT_SM_CONFIG_BRANCH_SUF['ml']` = `pl`-`scen7-ml` | `gen-scen7-ml-${UNIQUE_NAME}` | Prescribed Concentrations |
 | **`SM`** (vl) | `scen7-vl` | `pl-scen7-vl` | `GIT_CONFIG_BRANCH_PRE['SM']`-`GIT_SM_CONFIG_BRANCH_SUF['vl']` = `pl`-`scen7-vl` | `gen-scen7-vl-${UNIQUE_NAME}` | Prescribed Concentrations |
 | **`AM`** | `amip` | `dev-amip` | N/A (filesystem ancillaries) | N/A | Prescribed Boundary Conditions |
 | **`EH`** | `esm-hist` | `dev-historical+emissions` | N/A (filesystem ancillaries) | N/A | Emission-driven Fluxes |

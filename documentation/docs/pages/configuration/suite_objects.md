@@ -52,7 +52,7 @@ These objects control which experiment suites and ScenarioMIP future projection 
 | `EXPS` | `rose-suite.conf` | List[str] | List of experiment acronym strings (e.g. `['AM', 'EH', 'ES', 'HI', 'PI', 'PM', 'SM']`). | Master enumeration of all supported experiment suites recognized by the suite logic. |
 | `MAIN_EXPS` | `rose-suite.conf` | List[str] | Subset list of experiment acronym strings. | Designates the primary coupled model experiments iterated over in standard graph loops (`HI`, `PI`, `SM`). |
 | `USE_EXP` | `rose-suite.conf` | Dict[str, bool] | Keyed by experiment acronym (`'AM'`, `'EH'`, `'ES'`, `'HI'`, `'PI'`, `'PM'`, `'SM'`) to boolean. | Granular toggle allowing operators to activate (`True`) or bypass (`False`) individual experiment suites without modifying `flow.cylc`. |
-| `SCENARIOS` | `rose-suite.conf` | List[str] | List of scenario tier identifiers (e.g. `['h', 'hl', 'm', 'vl']`). | Enumeration of supported future emissions pathways in ScenarioMIP. |
+| `SCENARIOS` | `rose-suite.conf` | List[str] | List of scenario tier identifiers (e.g. `['h', 'hl', 'l', 'ln', 'm', 'ml', 'vl']`). | Enumeration of supported future emissions pathways in ScenarioMIP. |
 | `USE_SCEN` | `rose-suite.conf` | Dict[str, bool] | Keyed by scenario tier identifier to boolean. | Granular toggle allowing operators to activate (`True`) or bypass (`False`) individual ScenarioMIP pathways. |
 
 ---
@@ -129,7 +129,8 @@ These parameters define the exact dataset release tags, version dates, date rang
 * `CMIP7_SM_EXT_GHG_DATE_RANGE`: String. Temporal span string for extended future projections.
 
 ### 6.4 Reactive Nitrogen Deposition
-* `CMIP7_NITROGEN_VERSION`, `CMIP7_NITROGEN_VDATE`: Strings. Source release version and date tags for reactive nitrogen deposition fields.
+* `CMIP7_NITROGEN_VERSION`: String. Source release version tag for the historical and pre-industrial reactive nitrogen deposition fields (`FZJ-CMIP-nitrogen-2-0`).
+* `CMIP7_HI_NITROGEN_VDATE`, `CMIP7_PI_NITROGEN_VDATE`: Strings. Version dates of the historical and pre-industrial reactive nitrogen deposition datasets.
 * `CMIP7_HI_NITROGEN_DATE_RANGE`: String. Temporal span string for historical transient nitrogen deposition.
 * `CMIP7_PI_NITROGEN_DATE_RANGE`: String. Climatological span string for pre-industrial cyclic nitrogen deposition.
 * `CMIP7_SM_NITROGEN_VERSION`, `CMIP7_SM_NITROGEN_VDATE`: Dict[str, str]. Per-scenario source release tags for projection nitrogen deposition.
@@ -137,6 +138,8 @@ These parameters define the exact dataset release tags, version dates, date rang
 
 ### 6.5 Atmospheric Ozone Chemistry
 * `CMIP7_OZONE_ZMTA_VERSION`, `CMIP7_OZONE_ZMTA_VDATE`: Strings. Release tags for zonal-mean tropospheric and stratospheric ozone fields.
+* `CMIP7_SM_OZONE_ZMTA_VERSION`, `CMIP7_SM_OZONE_ZMTA_VDATE`: Dict[str, str]. Per-scenario release tags for the ScenarioMIP zonal-mean ozone temperature (`zmta`) fields. All scenarios use the `FZJ-CMIP-ozone-<SCEN>-1-0` datasets; `l`, `ln` and `ml` are at `v20261029`.
+* `CMIP7_SM_OZONE_ZMTA_DATE_RANGE`, `CMIP7_SM_OZONE_ZMTA_BEG_YEAR`, `CMIP7_SM_OZONE_ZMTA_END_YEAR`: Strings. Temporal span of the ScenarioMIP `zmta` fields.
 * `CMIP7_HI_OZONE_VERSION`, `CMIP7_HI_OZONE_VDATE`: Strings. Release tags for historical 3D ozone fields.
 * `CMIP7_HI_OZONE_BEG_YEAR`, `CMIP7_HI_OZONE_END_YEAR`: Strings. Temporal boundary years for historical transient ozone.
 * `CMIP7_PI_MEAN_OZONE_VERSION`, `CMIP7_PI_MEAN_OZONE_VDATE`: Strings. Release tags for equilibrium multi-year mean pre-industrial ozone.

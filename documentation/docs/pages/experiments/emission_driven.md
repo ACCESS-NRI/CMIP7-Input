@@ -25,12 +25,15 @@ The execution and extension of interactive CO2 emissions flux tasks are controll
   * `USE_EXP['EH'] = True` schedules historical emissions interpolation (`EH_ancil_co2`).
   * `USE_EXP['ES'] = True` schedules ScenarioMIP emissions interpolation across active scenarios.
 * **Scenario Pathway Selectors (`USE_SCEN`):**  
-  Active future pathways are governed by `USE_SCEN['h']`, `USE_SCEN['hl']`, `USE_SCEN['m']`, and `USE_SCEN['vl']`.
+  Active future pathways are governed by `USE_SCEN['h']`, `USE_SCEN['hl']`, `USE_SCEN['l']`, `USE_SCEN['ln']`, `USE_SCEN['m']`, `USE_SCEN['ml']`, and `USE_SCEN['vl']`.
 * **2150 Extension Controls (`EXTEND_SM_CO2`):**  
   Controls whether future emissions pass `--ext` to concatenate 2150 extension datasets:
     * `'h': True` (Produces `${ESM_ES_EXT_CO2_SAVE_FILENAME['h']}` / `CO2_fluxes_h_2022_2150_cmip7.anc`)
-    * `'hl': False` (Produces `${ESM_ES_CO2_SAVE_FILENAME['hl']}` / `CO2_fluxes_hl_2022_2100_cmip7.anc`)
-    * `'m': False` (Produces `${ESM_ES_CO2_SAVE_FILENAME['m']}` / `CO2_fluxes_m_2022_2100_cmip7.anc`)
+    * `'hl': True` (Produces `${ESM_ES_EXT_CO2_SAVE_FILENAME['hl']}` / `CO2_fluxes_hl_2022_2150_cmip7.anc`)
+    * `'l': True` (Produces `${ESM_ES_EXT_CO2_SAVE_FILENAME['l']}` / `CO2_fluxes_l_2022_2150_cmip7.anc`)
+    * `'ln': True` (Produces `${ESM_ES_EXT_CO2_SAVE_FILENAME['ln']}` / `CO2_fluxes_ln_2022_2150_cmip7.anc`)
+    * `'m': True` (Produces `${ESM_ES_EXT_CO2_SAVE_FILENAME['m']}` / `CO2_fluxes_m_2022_2150_cmip7.anc`)
+    * `'ml': True` (Produces `${ESM_ES_EXT_CO2_SAVE_FILENAME['ml']}` / `CO2_fluxes_ml_2022_2150_cmip7.anc`)
     * `'vl': True` (Produces `${ESM_ES_EXT_CO2_SAVE_FILENAME['vl']}` / `CO2_fluxes_vl_2022_2150_cmip7.anc`)
 * **Reference:** See [Suite Configuration & Parameters Reference](../configuration/suite_objects.md) for full object declarations.
 

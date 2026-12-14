@@ -39,8 +39,11 @@ The execution and temporal extent of aerosol tasks are governed by parameters in
 * **Scenario Extension Controls (`EXTEND_SM_AEROSOL`):**  
   Controls whether future pathways are generated through 2100 or extended to 2150 with `--ext`:
     * `'h': True` (Extended to 2150 via `IIASA-IAMC-h-ext-1-1-1`)
-    * `'hl': False` (Bounded to 2100)
-    * `'m': False` (Bounded to 2100)
+    * `'hl': True` (Extended to 2150 via `IIASA-IAMC-hl-ext-1-1-1`)
+    * `'l': True` (Extended to 2150 via `IIASA-IAMC-l-ext-1-1-1`)
+    * `'ln': True` (Extended to 2150 via `IIASA-IAMC-ln-ext-1-1-1`)
+    * `'m': True` (Extended to 2150 via `IIASA-IAMC-m-ext-1-1-1`)
+    * `'ml': True` (Extended to 2150 via `IIASA-IAMC-ml-ext-1-1-1`)
     * `'vl': True` (Extended to 2150 via `IIASA-IAMC-vl-ext-1-1-1`)
 * **Reference:** See [Suite Configuration & Parameters Reference](../configuration/suite_objects.md) for full object declarations.
 
@@ -597,7 +600,7 @@ flowchart TD
 
 The ScenarioMIP aerosol suite manufactures future projection ancillaries across scenarios `h`, `hl`, `m`, and `vl`. When extension is active (`EXTEND_SM_AEROSOL[SCEN] == True`, passing `--ext`), datasets concatenate extension files to span the full timeline to 2150.
 
-### `SM_{h,hl,m,vl}_ancil_aerosol_SO2`
+### `SM_{h,hl,l,ln,m,ml,vl}_ancil_aerosol_SO2`
 
 === "Scenario h (High)"
     * **1. Description & Purpose:** Generates sulfur cycle emissions ancillaries for ScenarioMIP scenario `h`. Combines anthropogenic surface emissions, aircraft emissions, and biomass burning emissions from CMIP7 with background dimethyl sulfide (DMS) emissions from CMIP6/ESM1.5 inputs. Interpolates monthly fields, handles extension to 2150 with constant padding if `EXTEND_SM_AEROSOL['h']` is active (`--ext`), zeroes the poles, assigns STASH code 89, and saves the `.anc` file.
@@ -628,16 +631,16 @@ The ScenarioMIP aerosol suite manufactures future projection ancillaries across 
           --dataset-ext-version "${CMIP7_SM_EXT_AEROSOL_VERSION[SCEN]}" \
           # Current: "IIASA-IAMC-h-ext-1-1-1"
           --dataset-ext-vdate "${CMIP7_SM_EXT_AEROSOL_VDATE[SCEN]}" \
-          # Current: "v20260409"
+          # Current: "v20260713"
           --dataset-ext-date-range "${CMIP7_SM_EXT_AEROSOL_DATE_RANGE}" \
-          # Current: "210101-215012"
+          # Current: "210501-250012"
           --save-filename "${ESM_SM_EXT_AEROSOL_SAVE_FILENAME[SCEN]['SO2']}"
           # Current: "scycl_h_2022_2150_cmip7.anc"
       ```
     * **3. Input4MIPs Versions & Temporal Metadata:**
         * Surface Anthro: `${CMIP7_SM_AEROSOL_VERSION['h']}` (`IIASA-IAMC-h-1-1-1`), `${CMIP7_SM_AEROSOL_VDATE['h']}` (`v20260409`), `${CMIP7_SM_AEROSOL_DATE_RANGE}` (`202201-210012`)
         * Aircraft Anthro: `${CMIP7_SM_AEROSOL_AIR_VERSION['h']}` (`IIASA-IAMC-h-1-1-2`), `${CMIP7_SM_AEROSOL_AIR_VDATE['h']}` (`v20260624`), `${CMIP7_SM_AEROSOL_DATE_RANGE}` (`202201-210012`)
-        * Extension Anthro: `${CMIP7_SM_EXT_AEROSOL_VERSION['h']}` (`IIASA-IAMC-h-ext-1-1-1`), `${CMIP7_SM_EXT_AEROSOL_VDATE['h']}` (`v20260409`), `${CMIP7_SM_EXT_AEROSOL_DATE_RANGE}` (`210101-215012`)
+        * Extension Anthro: `${CMIP7_SM_EXT_AEROSOL_VERSION['h']}` (`IIASA-IAMC-h-ext-1-1-1`), `${CMIP7_SM_EXT_AEROSOL_VDATE['h']}` (`v20260713`), `${CMIP7_SM_EXT_AEROSOL_DATE_RANGE}` (`210501-250012`)
         * Baseline DMS: `${ESM15_AEROSOL_VERSION['PI']}` (`2020.05.19`, `dms_1850.anc`)
     * **4. Input4MIPs Directory Path & Filenames:**
         * Surface: `${VAR.CMIP7_SOURCE_PATH}/ScenarioMIP/IIASA-IAMC/${CMIP7_SM_AEROSOL_VERSION['h']}/atmos/mon/SO2_em_anthro/gn/${CMIP7_SM_AEROSOL_VDATE['h']}/SO2-em-anthro_input4MIPs_emissions_ScenarioMIP_${CMIP7_SM_AEROSOL_VERSION['h']}_gn_${CMIP7_SM_AEROSOL_DATE_RANGE}.nc`
@@ -655,13 +658,25 @@ The ScenarioMIP aerosol suite manufactures future projection ancillaries across 
     * **9. Namelist Updates:** `None (Generates binary ancillary .anc file)`.
 
 === "Scenario hl (High-Low)"
-    * Dataset Versions: Base `IIASA-IAMC-hl-1-1-1` (`v20260327`), Extension `IIASA-IAMC-hl-ext-1-1-1` (`v20260327`).
+    * Dataset Versions: Base `IIASA-IAMC-hl-1-1-1` (`v20260327`), Extension `IIASA-IAMC-hl-ext-1-1-1` (`v20260713`).
     * Produces: `BC_hl_2022_2150_cmip7.anc`, `Bio_hl_2022_2150_cmip7.anc`, `OCFF_hl_2022_2150_cmip7.anc`, `scycl_hl_2022_2150_cmip7.anc`.
 
+=== "Scenario l"
+    * Dataset Versions: Base `IIASA-IAMC-l-1-1-1` (`v20260410`), Extension `IIASA-IAMC-l-ext-1-1-1` (`v20260713`).
+    * Produces: `BC_l_2022_2150_cmip7.anc`, `Bio_l_2022_2150_cmip7.anc`, `OCFF_l_2022_2150_cmip7.anc`, `scycl_l_2022_2150_cmip7.anc`.
+
+=== "Scenario ln"
+    * Dataset Versions: Base `IIASA-IAMC-ln-1-1-1` (`v20260410`), Extension `IIASA-IAMC-ln-ext-1-1-1` (`v20260713`).
+    * Produces: `BC_ln_2022_2150_cmip7.anc`, `Bio_ln_2022_2150_cmip7.anc`, `OCFF_ln_2022_2150_cmip7.anc`, `scycl_ln_2022_2150_cmip7.anc`.
+
 === "Scenario m (Medium)"
-    * Dataset Versions: Base `IIASA-IAMC-m-1-1-1` (`v20260327`), Extension `IIASA-IAMC-m-ext-1-1-1` (`v20260327`).
+    * Dataset Versions: Base `IIASA-IAMC-m-1-1-1` (`v20260327`), Extension `IIASA-IAMC-m-ext-1-1-1` (`v20260713`).
     * Produces: `BC_m_2022_2150_cmip7.anc`, `Bio_m_2022_2150_cmip7.anc`, `OCFF_m_2022_2150_cmip7.anc`, `scycl_m_2022_2150_cmip7.anc`.
 
+=== "Scenario ml"
+    * Dataset Versions: Base `IIASA-IAMC-ml-1-1-1` (`v20260410`), Extension `IIASA-IAMC-ml-ext-1-1-1` (`v20260713`).
+    * Produces: `BC_ml_2022_2150_cmip7.anc`, `Bio_ml_2022_2150_cmip7.anc`, `OCFF_ml_2022_2150_cmip7.anc`, `scycl_ml_2022_2150_cmip7.anc`.
+
 === "Scenario vl (Very Low)"
-    * Dataset Versions: Base `IIASA-IAMC-vl-1-1-1` (`v20260409`), Extension `IIASA-IAMC-vl-ext-1-1-1` (`v20260409`).
+    * Dataset Versions: Base `IIASA-IAMC-vl-1-1-1` (`v20260409`), Extension `IIASA-IAMC-vl-ext-1-1-1` (`v20260713`).
     * Produces: `BC_vl_2022_2150_cmip7.anc`, `Bio_vl_2022_2150_cmip7.anc`, `OCFF_vl_2022_2150_cmip7.anc`, `scycl_vl_2022_2150_cmip7.anc`.
