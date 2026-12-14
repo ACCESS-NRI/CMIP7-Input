@@ -24,8 +24,8 @@ The Nitrogen deposition pipeline aggregates 4 atmospheric reactive nitrogen depo
 ## Provenance & Dataflow Architecture
 
 The nitrogen deposition pipeline aggregates four distinct reactive nitrogen deposition species into a unified terrestrial biogeochemistry forcing, converting units, regridding onto the N96 grid, and packing via Mule. The pipeline separates by experiment:
-* **Pre-Industrial Control (`PI`):** Generates a 12-month perpetual cyclic ancillary (`Ndep_1850_cmip7.anc`). See [Pre-Industrial Experiment Dataflow Architecture](#pi-dataflow).
-* **Historical (`HI`) & ScenarioMIP (`SM`):** Generates continuous monthly multi-decadal time-series ancillaries (`Ndep_1849_2023_cmip7.anc` and scenario files extending to 2150). See [Historical & ScenarioMIP Dataflow Architecture](#hi-dataflow).
+* **Pre-Industrial Control (`PI`):** Generates a 12-month perpetual cyclic ancillary (`Ndep_1850_cmip7_v2_0.anc`). See [Pre-Industrial Experiment Dataflow Architecture](#pi-dataflow).
+* **Historical (`HI`) & ScenarioMIP (`SM`):** Generates continuous monthly multi-decadal time-series ancillaries (`Ndep_1849_2023_cmip7_v2_0.anc` and scenario files extending to 2150). See [Historical & ScenarioMIP Dataflow Architecture](#hi-dataflow).
 
 ---
 
@@ -40,7 +40,10 @@ The execution, experiment inclusion, and temporal extension for reactive nitroge
   Controls whether future projection pathways pass `--ext` to extend coverage through 2150:
     * `'h': True` (Extended to 2150, producing `${ESM_SM_EXT_NITROGEN_SAVE_FILENAME['h']}`)
     * `'hl': True` (Extended to 2150, producing `${ESM_SM_EXT_NITROGEN_SAVE_FILENAME['hl']}`)
+    * `'l': True` (Extended to 2150, producing `${ESM_SM_EXT_NITROGEN_SAVE_FILENAME['l']}`)
+    * `'ln': True` (Extended to 2150, producing `${ESM_SM_EXT_NITROGEN_SAVE_FILENAME['ln']}`)
     * `'m': True` (Extended to 2150, producing `${ESM_SM_EXT_NITROGEN_SAVE_FILENAME['m']}`)
+    * `'ml': True` (Extended to 2150, producing `${ESM_SM_EXT_NITROGEN_SAVE_FILENAME['ml']}`)
     * `'vl': True` (Extended to 2150, producing `${ESM_SM_EXT_NITROGEN_SAVE_FILENAME['vl']}`)
 * **Reference:** See [Suite Configuration & Parameters Reference](../configuration/suite_objects.md) for full object declarations.
 
@@ -95,7 +98,7 @@ flowchart TD
     %% Lower Level: Output Entities
     subgraph Outputs["3. Output Entities (prov:Entity)"]
         direction TB
-        E_PI_Anc[("Pre-Industrial Ancillary<br><code>Ndep_1850_cmip7.anc (12-mo cyclic)</code>")]:::outputStyle
+        E_PI_Anc[("Pre-Industrial Ancillary<br><code>Ndep_1850_cmip7_v2_0.anc (12-mo cyclic)</code>")]:::outputStyle
     end
 
     %% Bottom Level: Model Target
@@ -121,7 +124,7 @@ flowchart TD
 ### `PI_ancil_nitrogen`
 
 * **1. Description & Purpose:**  
-  Generates cyclic 1850 monthly reactive nitrogen deposition ancillaries for the pre-industrial control run (`${ESM_PI_NITROGEN_SAVE_FILENAME}` / `Ndep_1850_cmip7.anc`).
+  Generates cyclic 1850 monthly reactive nitrogen deposition ancillaries for the pre-industrial control run (`${ESM_PI_NITROGEN_SAVE_FILENAME}` / `Ndep_1850_cmip7_v2_0.anc`).
 * **2. CLI Arguments Passed:**  
   ```bash
   python -m esm1p6_ancil.nitrogen.cmip7_PI_nitrogen_generate \
@@ -136,21 +139,21 @@ flowchart TD
       --esm15-grid-version "${ESM15_GRID_VERSION}" \
       # Current: "2020.05.19"
       --dataset-version "${CMIP7_NITROGEN_VERSION}" \
-      # Current: "FZJ-CMIP-nitrogen-1-2"
-      --dataset-vdate "${CMIP7_NITROGEN_VDATE}" \
-      # Current: "v20251025"
+      # Current: "FZJ-CMIP-nitrogen-2-0"
+      --dataset-vdate "${CMIP7_PI_NITROGEN_VDATE}" \
+      # Current: "v20260318"
       --dataset-date-range "${CMIP7_PI_NITROGEN_DATE_RANGE}" \
       # Current: "185001-185012"
       --save-filename "${ESM_PI_NITROGEN_SAVE_FILENAME}"
-      # Current: "Ndep_1850_cmip7.anc"
+      # Current: "Ndep_1850_cmip7_v2_0.anc"
   ```
 * **3. Input4MIPs Versions & Temporal Metadata:**  
-    * **Dataset Version:** `${CMIP7_NITROGEN_VERSION}` (`FZJ-CMIP-nitrogen-1-2`)
-    * **Version Date (`vdate`):** `${CMIP7_NITROGEN_VDATE}` (`v20251025`)
+    * **Dataset Version:** `${CMIP7_NITROGEN_VERSION}` (`FZJ-CMIP-nitrogen-2-0`)
+    * **Version Date (`vdate`):** `${CMIP7_PI_NITROGEN_VDATE}` (`v20260318`)
     * **Input Date Range:** `${CMIP7_PI_NITROGEN_DATE_RANGE}` (`185001-185012`, 12 monthly slices)
 * **4. Input4MIPs Directory Path & Filenames:**  
-    * **Directory Path:** `${VAR.CMIP7_SOURCE_PATH}/CMIP/FZJ/${CMIP7_NITROGEN_VERSION}/atmos/mon/{species}/gn/${CMIP7_NITROGEN_VDATE}/`  
-      *(Evaluated: `/g/data/qv56/replicas/input4MIPs/CMIP7/CMIP/FZJ/FZJ-CMIP-nitrogen-1-2/atmos/mon/{species}/gn/v20251025/`)*
+    * **Directory Path:** `${VAR.CMIP7_SOURCE_PATH}/CMIP/FZJ/${CMIP7_NITROGEN_VERSION}/atmos/mon/{species}/gn/${CMIP7_PI_NITROGEN_VDATE}/`  
+      *(Evaluated: `/g/data/qv56/replicas/input4MIPs/CMIP7/CMIP/FZJ/FZJ-CMIP-nitrogen-2-0/atmos/mon/{species}/gn/v20260318/`)*
     * **Filenames (4 species):** `{species}_input4MIPs_surfaceFluxes_CMIP_${CMIP7_NITROGEN_VERSION}_gn_${CMIP7_PI_NITROGEN_DATE_RANGE}.nc`
 * **5. Python Scripts & Functions:**  
     * **Main Script / Entrypoint:** `esm1p6_ancil.nitrogen.cmip7_PI_nitrogen_generate`
@@ -173,7 +176,7 @@ flowchart TD
     * **STASH Code:** `m01s00i884`
 * **8. Produced File Directory Paths & Filenames:**  
     * **Output Directory:** `${VAR.ANCIL_TARGET_PATH}/modern/pre-industrial/atmosphere/nitrogen/${ESM_GRID_DIRNAME}/<ANCIL_TODAY>/`
-    * **Output Filename:** `${ESM_PI_NITROGEN_SAVE_FILENAME}` (`Ndep_1850_cmip7.anc`)
+    * **Output Filename:** `${ESM_PI_NITROGEN_SAVE_FILENAME}` (`Ndep_1850_cmip7_v2_0.anc`)
 * **9. Namelist File & Variable Updates:**  
   `None (Generates binary ancillary .anc file)`.
 
@@ -226,7 +229,7 @@ flowchart TD
     %% Lower Level: Output Entities
     subgraph Outputs["3. Output Entities (prov:Entity)"]
         direction TB
-        E_HI_Anc[("Historical Ancillary<br><code>Ndep_1849_2023_cmip7.anc</code>")]:::outputStyle
+        E_HI_Anc[("Historical Ancillary<br><code>Ndep_1849_2023_cmip7_v2_0.anc</code>")]:::outputStyle
         E_SM_Anc[("ScenarioMIP Ancillaries<br><code>Ndep_SCEN_*.anc (to 2150)</code>")]:::outputStyle
     end
 
@@ -253,7 +256,7 @@ flowchart TD
 ### `HI_ancil_nitrogen`
 
 * **1. Description & Purpose:**  
-  Ingests monthly time-series nitrogen deposition fluxes from 1850 to 2022, pads timeline to span 1849–2023 for model spin-up/spin-down boundary compliance, regrids to N96, and produces `${ESM_HI_NITROGEN_SAVE_FILENAME}` (`Ndep_1849_2023_cmip7.anc`).
+  Ingests monthly time-series nitrogen deposition fluxes from 1850 to 2022, pads timeline to span 1849–2023 for model spin-up/spin-down boundary compliance, regrids to N96, and produces `${ESM_HI_NITROGEN_SAVE_FILENAME}` (`Ndep_1849_2023_cmip7_v2_0.anc`).
 * **2. CLI Arguments Passed:**  
   ```bash
   python -m esm1p6_ancil.nitrogen.cmip7_HI_nitrogen_generate \
@@ -268,27 +271,27 @@ flowchart TD
       --esm15-grid-version "${ESM15_GRID_VERSION}" \
       # Current: "2020.05.19"
       --dataset-version "${CMIP7_NITROGEN_VERSION}" \
-      # Current: "FZJ-CMIP-nitrogen-1-2"
-      --dataset-vdate "${CMIP7_NITROGEN_VDATE}" \
-      # Current: "v20251025"
+      # Current: "FZJ-CMIP-nitrogen-2-0"
+      --dataset-vdate "${CMIP7_HI_NITROGEN_VDATE}" \
+      # Current: "v20260309"
       --dataset-date-range "${CMIP7_HI_NITROGEN_DATE_RANGE}" \
       # Current: "185001-202212"
       --save-filename "${ESM_HI_NITROGEN_SAVE_FILENAME}"
-      # Current: "Ndep_1849_2023_cmip7.anc"
+      # Current: "Ndep_1849_2023_cmip7_v2_0.anc"
   ```
 * **3. Input4MIPs Versions & Temporal Metadata:**  
-    * **Dataset Version:** `${CMIP7_NITROGEN_VERSION}` (`FZJ-CMIP-nitrogen-1-2`), `${CMIP7_NITROGEN_VDATE}` (`v20251025`), Range: `${CMIP7_HI_NITROGEN_DATE_RANGE}` (`185001-202212`).
+    * **Dataset Version:** `${CMIP7_NITROGEN_VERSION}` (`FZJ-CMIP-nitrogen-2-0`), `${CMIP7_HI_NITROGEN_VDATE}` (`v20260309`), Range: `${CMIP7_HI_NITROGEN_DATE_RANGE}` (`185001-202212`).
     * **Processed Model Timeline:** `184901-202312` (175 years, 2100 monthly slices).
 * **4. Input4MIPs Directory Path & Filenames:**  
-    * **Path:** `${VAR.CMIP7_SOURCE_PATH}/CMIP/FZJ/${CMIP7_NITROGEN_VERSION}/atmos/mon/{species}/gn/${CMIP7_NITROGEN_VDATE}/`  
-      *(Evaluated: `/g/data/qv56/replicas/input4MIPs/CMIP7/CMIP/FZJ/FZJ-CMIP-nitrogen-1-2/atmos/mon/{species}/gn/v20251025/`)*
+    * **Path:** `${VAR.CMIP7_SOURCE_PATH}/CMIP/FZJ/${CMIP7_NITROGEN_VERSION}/atmos/mon/{species}/gn/${CMIP7_HI_NITROGEN_VDATE}/`  
+      *(Evaluated: `/g/data/qv56/replicas/input4MIPs/CMIP7/CMIP/FZJ/FZJ-CMIP-nitrogen-2-0/atmos/mon/{species}/gn/v20260309/`)*
     * **Filenames:** `{species}_input4MIPs_surfaceFluxes_CMIP_${CMIP7_NITROGEN_VERSION}_gn_${CMIP7_HI_NITROGEN_DATE_RANGE}.nc`
 * **5. Python Scripts & Functions:** `esm1p6_ancil.nitrogen.cmip7_HI_nitrogen_generate`, `load_cmip7_nitrogen`, `regrid_cmip7_nitrogen`, `extend_years`, `save_cmip7_nitrogen`.
 * **6. Cube Transformations:**
     * Aggregates 4 species, converts units to `g m-2 day-1`.
     * Prepends 1849 (repeating 1850) and appends 2023 (repeating 2022) via `extend_years` to satisfy UM padding requirements.
     * Regrids to N96 (`AreaWeighted(mdtol=0.5)`) and sets STASH `m01s00i884`.
-* **7. Produced File:** `${ESM_HI_NITROGEN_SAVE_FILENAME}` (`Ndep_1849_2023_cmip7.anc`, 2100 monthly slices, 1849–2023).
+* **7. Produced File:** `${ESM_HI_NITROGEN_SAVE_FILENAME}` (`Ndep_1849_2023_cmip7_v2_0.anc`, 2100 monthly slices, 1849–2023).
 * **8. Destination Path:** `${VAR.ANCIL_TARGET_PATH}/modern/historical/atmosphere/nitrogen/${ESM_GRID_DIRNAME}/<DATE>/${ESM_HI_NITROGEN_SAVE_FILENAME}`.
 * **9. Namelist Updates:** `None (Generates binary ancillary .anc file)`.
 
@@ -299,7 +302,7 @@ flowchart TD
 > [!NOTE]
 > **Dataflow Architecture:** ScenarioMIP reactive nitrogen deposition processing follows the same time-series dataflow architecture as the [Historical Experiment (HI)](#hi-dataflow).
 
-### `SM_{h,hl,m,vl}_ancil_nitrogen`
+### `SM_{h,hl,l,ln,m,ml,vl}_ancil_nitrogen`
 
 === "Scenario h (High)"
     * **1. Description & Purpose:** Generates future projection nitrogen deposition ancillaries for scenario `h`. When `EXTEND_SM_NITROGEN['h']` is active (`--ext`), extends 2022–2100 data to 2150 by tiling the final year (2100) or applying pathway extensions, saving `${ESM_SM_EXT_NITROGEN_SAVE_FILENAME['h']}` (`Ndep_h_2022_2150_cmip7.anc`).
@@ -343,9 +346,21 @@ flowchart TD
     * Dataset: `${CMIP7_SM_NITROGEN_VERSION['hl']}` (`FZJ-CMIP-nitrogen-hl-1-0`), `${CMIP7_SM_NITROGEN_VDATE['hl']}` (`v20260706`), `${CMIP7_SM_NITROGEN_DATE_RANGE}` (`202201-210012`).
     * Produces: `${ESM_SM_EXT_NITROGEN_SAVE_FILENAME['hl']}` (`Ndep_hl_2022_2150_cmip7.anc`, STASH 884, extended via `EXTEND_SM_NITROGEN['hl'] == True`).
 
+=== "Scenario l"
+    * Dataset: `${CMIP7_SM_NITROGEN_VERSION['l']}` (`FZJ-CMIP-nitrogen-l-1-0`), `${CMIP7_SM_NITROGEN_VDATE['l']}` (`v20260930`), `${CMIP7_SM_NITROGEN_DATE_RANGE}` (`202201-210012`).
+    * Produces: `${ESM_SM_EXT_NITROGEN_SAVE_FILENAME['l']}` (`Ndep_l_2022_2150_cmip7.anc`, STASH 884, extended via `EXTEND_SM_NITROGEN['l'] == True`).
+
+=== "Scenario ln"
+    * Dataset: `${CMIP7_SM_NITROGEN_VERSION['ln']}` (`FZJ-CMIP-nitrogen-ln-1-0`), `${CMIP7_SM_NITROGEN_VDATE['ln']}` (`v20260930`), `${CMIP7_SM_NITROGEN_DATE_RANGE}` (`202201-210012`).
+    * Produces: `${ESM_SM_EXT_NITROGEN_SAVE_FILENAME['ln']}` (`Ndep_ln_2022_2150_cmip7.anc`, STASH 884, extended via `EXTEND_SM_NITROGEN['ln'] == True`).
+
 === "Scenario m (Medium)"
     * Dataset: `${CMIP7_SM_NITROGEN_VERSION['m']}` (`FZJ-CMIP-nitrogen-m-1-0`), `${CMIP7_SM_NITROGEN_VDATE['m']}` (`v20260706`), `${CMIP7_SM_NITROGEN_DATE_RANGE}` (`202201-210012`).
     * Produces: `${ESM_SM_EXT_NITROGEN_SAVE_FILENAME['m']}` (`Ndep_m_2022_2150_cmip7.anc`, STASH 884, extended via `EXTEND_SM_NITROGEN['m'] == True`).
+
+=== "Scenario ml"
+    * Dataset: `${CMIP7_SM_NITROGEN_VERSION['ml']}` (`FZJ-CMIP-nitrogen-ml-1-0`), `${CMIP7_SM_NITROGEN_VDATE['ml']}` (`v20260930`), `${CMIP7_SM_NITROGEN_DATE_RANGE}` (`202201-210012`).
+    * Produces: `${ESM_SM_EXT_NITROGEN_SAVE_FILENAME['ml']}` (`Ndep_ml_2022_2150_cmip7.anc`, STASH 884, extended via `EXTEND_SM_NITROGEN['ml'] == True`).
 
 === "Scenario vl (Very Low)"
     * Dataset: `${CMIP7_SM_NITROGEN_VERSION['vl']}` (`FZJ-CMIP-nitrogen-vl-1-0`), `${CMIP7_SM_NITROGEN_VDATE['vl']}` (`v20260409`), `${CMIP7_SM_NITROGEN_DATE_RANGE}` (`202201-210012`).
