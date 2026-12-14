@@ -291,5 +291,5 @@ flowchart TD
 * **3. Input4MIPs Versions & Temporal Metadata:**  
     * Version: `${CMIP7_SM_SOLAR_VERSION}` (`SOLARIS-HEPPA-ScenarioMIP-4-6`), `${CMIP7_SM_SOLAR_VDATE}` (`v20260115`), Date Range: `${CMIP7_SM_SOLAR_DATE_RANGE}` (`202201-229912`).
 * **7. Produced File:** `${ESM_SM_SOLAR_SAVE_FILENAME}` (`TSI_CMIP7_ESM`, ASCII table, 1700–2300).
-* **8. Destination Path:** `${VAR.ANCIL_TARGET_PATH}/modern/scen7-h/atmosphere/forcing/${ESM_GRID_DIRNAME}/<DATE>/${ESM_SM_SOLAR_SAVE_FILENAME}`.
+* **8. Destination Path:** `${VAR.ANCIL_TARGET_PATH}/modern/scen7-common/atmosphere/forcing/resolution_independent/<DATE>/${ESM_SM_SOLAR_SAVE_FILENAME}`.
 * **9. Namelist Updates:** `None (Produces ASCII forcing table)`.
