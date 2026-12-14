@@ -17,7 +17,7 @@ The Greenhouse Gas (GHG) forcing pipeline ingests CMIP7 global-mean annual surfa
 
 The greenhouse gas pipeline follows the W3C PROV framework, ingesting global-mean volume mixing ratios, realigning temporal coordinates, and synchronizing configuration patches into the downstream model repository. The architecture separates by experiment requirements:
 * **Pre-Industrial Control (`PI`):** Extracts 1850 single-year scalar concentrations, converts them to mass mixing ratios (MMR), and patches model coupling namelists. See [Pre-Industrial Experiment Dataflow Architecture](#pi-dataflow).
-* **Historical (`HI`):** Ingests historical global-mean time series (1750–2022), realigns annual points to January 1, extrapolates backward to 1850, and injects 175-year MMR arrays into Rose app configurations. See [Historical Experiment Dataflow Architecture](#hi-dataflow).
+* **Historical (`HI`):** Ingests historical global-mean time series (1750–2022), realigns annual points to January 1, extrapolates backward to 1850, and injects 174-year MMR arrays into Rose app configurations. See [Historical Experiment Dataflow Architecture](#hi-dataflow).
 * **ScenarioMIP (`SM`):** Ingests baseline projection time series (2022–2100) alongside 22nd-century extension chunks (`CR-<scen>-ext-1-1-0`, 2101–2200), concatenates time series to 2150, realigns to January 1, and patches scenario Rose configurations. See [ScenarioMIP Experiment Dataflow Architecture](#sm-dataflow).
 
 ---
@@ -32,8 +32,11 @@ The execution, scenario extension, and downstream configuration synchronization 
 * **Scenario Extension Controls (`EXTEND_SM_GHG`):**  
   Controls whether future pathways concatenate extension files (2101–2200) to cover up to 2150 with `--ext`:
     * `'h': True` (Extended to 2150 via `CR-h-ext-1-1-0`)
-    * `'hl': False` (Bounded to 2100)
-    * `'m': False` (Bounded to 2100)
+    * `'hl': True` (Extended to 2150 via `CR-hl-ext-1-1-0`)
+    * `'l': True` (Extended to 2150 via `CR-l-ext-1-1-0`)
+    * `'ln': True` (Extended to 2150 via `CR-ln-ext-1-1-0`)
+    * `'m': True` (Extended to 2150 via `CR-m-ext-1-1-0`)
+    * `'ml': True` (Extended to 2150 via `CR-ml-ext-1-1-0`)
     * `'vl': True` (Extended to 2150 via `CR-vl-ext-1-1-0`)
 * **Downstream Configuration Branching:**  
   Greenhouse gases directly patch the `&clmchfcg` namelist in clones of `access-esm1.6-configs`. The source branches are configured via `GIT_CONFIG_BRANCH_PRE` (`dev` for PI/HI, `pl` for SM) and suffixes `GIT_CONFIG_BRANCH_SUF` (`piControl`, `historical`) / `GIT_SM_CONFIG_BRANCH_SUF` (`scen7-<scen>`). Remote push is gated by `GIT_CONFIG_BRANCH_PUSH = false`.
@@ -199,8 +202,8 @@ flowchart TD
     subgraph Activities["2. Transformation Pipeline (prov:Activity)"]
         direction TB
         A_MMR["MMR Conversion<br><i>dry air mass mixing ratio scaling (9 gases)</i>"]:::activityStyle
-        A_Align["Jan 1 Realignment and Extrapolation<br><i>shift mid-year points to Jan 1 | 1850-2024 span</i>"]:::activityStyle
-        A_Rose["Rose App Config Patching<br><i>serialize 175-year annual arrays into clmchfcg</i>"]:::activityStyle
+        A_Align["Jan 1 Realignment and Extrapolation<br><i>shift mid-year points to Jan 1 | 1850-2023 span</i>"]:::activityStyle
+        A_Rose["Rose App Config Patching<br><i>serialize 174-year annual arrays into clmchfcg</i>"]:::activityStyle
         A_MMR --> A_Align --> A_Rose
     end
 
@@ -231,7 +234,7 @@ flowchart TD
 ### `HI_ancil_ghg`
 
 * **1. Description & Purpose:**  
-  Reads CMIP7 historical annual global-mean surface concentrations for the 9 GHG species from 1750 to 2022, converts volume mixing ratios to mass mixing ratios, linearly interpolates values to January 1 across the model timeframe 1850–2024, and patches the `&clmchfcg` namelist in the `historical` configuration branch.
+  Reads CMIP7 historical annual global-mean surface concentrations for the 9 GHG species from 1750 to 2022, converts volume mixing ratios to mass mixing ratios, linearly interpolates values to January 1 across the model timeframe 1850–2023, and patches the `&clmchfcg` namelist in the `historical` configuration branch.
 * **2. CLI Arguments Passed:**  
   ```bash
   python -m esm1p6_ancil.ghg.cmip7_HI_ghg_generate \
@@ -252,7 +255,7 @@ flowchart TD
     * **Dataset Version:** `${CMIP7_GHG_VERSION}` (`CR-CMIP-1-0-0`)
     * **Version Date (`vdate`):** `${CMIP7_GHG_VDATE}` (`v20250228`)
     * **Input Date Range:** `${CMIP7_GHG_DATE_RANGE}` (`1750-2022`)
-    * **Processed Model Timeline:** `1850-2024` (175 annual points)
+    * **Processed Model Timeline:** `1850-2023` (174 annual points)
 * **4. Input4MIPs Directory Path & Filenames:**  
     * **Directory Path:** `${VAR.CMIP7_SOURCE_PATH}/CMIP/CR/${CMIP7_GHG_VERSION}/atmos/yr/{ghg}/gm/${CMIP7_GHG_VDATE}/`  
       *(Evaluated: `/g/data/qv56/replicas/input4MIPs/CMIP7/CMIP/CR/CR-CMIP-1-0-0/atmos/yr/{ghg}/gm/v20250228/`)*
@@ -264,7 +267,7 @@ flowchart TD
 * **6. Function-Level Cube Transformations & Constraints:**  
     * **Input Cubes & Coordinates:** 1D NetCDF cubes loaded via `iris.load_cube` per gas species, with `time` coordinate defined on the Proleptic Gregorian calendar. Validates attribute `assert ghg == full_cube.metadata.attributes["variable_id"]`.
     * **Constraints Applied:**
-        * Date range constraint: `cmip7_pro_greg_date_constraint_from_years(1850, 2024)` filtering points within `1850-01-01` to `2024-12-31`.
+        * Date range constraint: `cmip7_pro_greg_date_constraint_from_years(1850, 2023)` filtering points within `1850-01-01` to `2023-12-31`.
         * Annual point constraint: `cmip7_pro_greg_date_constraint_from_years(year, year)` in extraction loop.
     * **Coordinate Bounds & Manipulation:**
         * Mid-year values interpolated to Jan 1 (`0.5 * (val[:-1] + val[1:])`).
@@ -273,7 +276,7 @@ flowchart TD
         * Concatenates backwards-extrapolated cube with main cube via `iris.cube.CubeList.concatenate_cube()` after `iris.util.unify_time_units` and `iris.util.equalise_attributes`.
     * **Created / Output Cubes:** Produces sliced scalar `year_cube` instances converted via `cmip7_ghg_mmr` into mass mixing ratio floating point series passed directly to namelist construction.
 * **7. Produced File Versions & Date Ranges:**  
-  `None (Direct namelist generation)`. Temporal coverage encoded into namelist: 1850–2024 (175 annual points).
+  `None (Direct namelist generation)`. Temporal coverage encoded into namelist: 1850–2023 (174 annual points).
 * **8. Produced File Directory Paths & Filenames:**  
   `None`. No `.anc` or binary data files created.
 * **9. Namelist File & Variable Updates:**  
@@ -282,9 +285,9 @@ flowchart TD
     * **Variables Updated:**
     ```fortran
     l_clmchfcg = .TRUE.
-    clim_fcg_nyears = 175, 175, 175, 175, 175, 175, 175, 175, 175, 175, 175
-    clim_fcg_years = 1850..2024
-    clim_fcg_levls = <175 rows of MMR values for 11 species>
+    clim_fcg_nyears = 174, 174, 174, 174, 174, 174, 174, 174, 174, 174, 174
+    clim_fcg_years = 1850..2023
+    clim_fcg_levls = <174 rows of MMR values for 11 species>
     clim_fcg_rates = -32768.0
     ```
 
@@ -337,7 +340,7 @@ flowchart TD
             direction TB
             A_MMR["MMR Conversion<br><i>dry air mass mixing ratio scaling (9 gases)</i>"]:::activityStyle
             A_Align["Jan 1 Realignment and Extrapolation<br><i>shift mid-year points to Jan 1 | forward extrapolate 2150</i>"]:::activityStyle
-            A_Rose["Rose App Config Patching<br><i>serialize 129-year annual arrays into clmchfcg</i>"]:::activityStyle
+            A_Rose["Rose App Config Patching<br><i>serialize 130-year annual arrays into clmchfcg</i>"]:::activityStyle
             A_MMR --> A_Align --> A_Rose
         end
 
@@ -370,9 +373,9 @@ flowchart TD
 ```
 {% endraw %}
 
-### `SM_{h,hl,m,vl}_ancil_ghg`
+### `SM_{h,hl,l,ln,m,ml,vl}_ancil_ghg`
 
-Tasks generate future greenhouse gas concentration timeseries across the four ScenarioMIP pathways (`h`, `hl`, `m`, `vl`). Extension to 2150 is controlled per scenario via `EXTEND_SM_GHG[SCEN]`.
+Tasks generate future greenhouse gas concentration timeseries across the seven ScenarioMIP pathways (`h`, `hl`, `l`, `ln`, `m`, `ml`, `vl`). Extension to 2150 is controlled per scenario via `EXTEND_SM_GHG[SCEN]`.
 
 === "Scenario h (High)"
     * **1. Description & Purpose:**  
@@ -403,7 +406,7 @@ Tasks generate future greenhouse gas concentration timeseries across the four Sc
     * **3. Input4MIPs Versions & Temporal Metadata:**  
         * Base Dataset: `${CMIP7_SM_GHG_VERSION['h']}` (`CR-h-1-1-0`), `${CMIP7_SM_GHG_VDATE['h']}` (`v20260327`), Date Range: `${CMIP7_SM_GHG_DATE_RANGE}` (`2022-2100`)
         * Extension Dataset: `${CMIP7_SM_EXT_GHG_VERSION['h']}` (`CR-h-ext-1-1-0`), `${CMIP7_SM_EXT_GHG_VDATE['h']}` (`v20260327`), Date Range: `${CMIP7_SM_EXT_GHG_DATE_RANGE}` (`2101-2200`)
-        * Model Target Range: `2022-2150` (129 annual values)
+        * Model Target Range: `2022-2151` (130 annual values; one extra year is required for model time interpolation)
     * **4. Input4MIPs Directory Path & Filenames:**  
         * Base: `${VAR.CMIP7_SOURCE_PATH}/ScenarioMIP/CR/${CMIP7_SM_GHG_VERSION['h']}/atmos/yr/{ghg}/gm/${CMIP7_SM_GHG_VDATE['h']}/{ghg}_input4MIPs_GHGConcentrations_ScenarioMIP_${CMIP7_SM_GHG_VERSION['h']}_gm_${CMIP7_SM_GHG_DATE_RANGE}.nc`
         * Extension: `${VAR.CMIP7_SOURCE_PATH}/ScenarioMIP/CR/${CMIP7_SM_EXT_GHG_VERSION['h']}/atmos/yr/{ghg}/gm/${CMIP7_SM_EXT_GHG_VDATE['h']}/{ghg}_input4MIPs_GHGConcentrations_ScenarioMIP_${CMIP7_SM_EXT_GHG_VERSION['h']}_gm_${CMIP7_SM_EXT_GHG_DATE_RANGE}.nc`
@@ -416,23 +419,38 @@ Tasks generate future greenhouse gas concentration timeseries across the four Sc
         * **Coordinate Bounds & Manipulation:** Linear interpolation to Jan 1 (`0.5 * (full[:-1] + full[1:])`), final year forward extrapolation (`full[-1] + 0.5 * (full[-1] - full[-2])`), time bounds cleared (`bounds = None`), time points assigned Jan 1 of each year.
         * **Created / Output Cubes:** Sliced annual `year_cube` instances converted via `cmip7_ghg_mmr` to MMR series for namelist injection.
     * **7. Produced File Versions & Date Ranges:**  
-      `None (Direct namelist generation)`. Temporal coverage: 2022–2150 (129 annual values).
+      `None (Direct namelist generation)`. Temporal coverage: 2022–2151 (130 annual values).
     * **8. Produced File Directory Paths & Filenames:**  
       `None`.
     * **9. Namelist File & Variable Updates:**  
         * **Target File:** `${GIT_SM_h_CONFIG_DIR}/atmosphere/namelists`
         * **Namelist Group:** `&clmchfcg`
-        * **Variables Updated:** `l_clmchfcg = .TRUE.`, `clim_fcg_nyears = 129`, `clim_fcg_years = 2022..2150`, `clim_fcg_levls`, `clim_fcg_rates = -32768.0`.
+        * **Variables Updated:** `l_clmchfcg = .TRUE.`, `clim_fcg_nyears = 130`, `clim_fcg_years = 2022..2151`, `clim_fcg_levls`, `clim_fcg_rates = -32768.0`.
 
 === "Scenario hl (High-Low)"
     * **Dataset Versions:** Base `CR-hl-1-1-0` (`v20260327`, `2022-2100`); Extension `CR-hl-ext-1-1-0` (`v20260327`, `2101-2200`).
     * **Script & Invocation:** `esm1p6_ancil.ghg.cmip7_SM_ghg_generate` with `--dataset-version "CR-hl-1-1-0"`.
     * **Target Branch & Namelist:** `${GIT_SM_hl_CONFIG_DIR}/atmosphere/namelists` (`&clmchfcg`).
 
+=== "Scenario l"
+    * **Dataset Versions:** Base `CR-l-1-1-0` (`v20260327`, `2022-2100`); Extension `CR-l-ext-1-1-0` (`v20260327`, `2101-2200`).
+    * **Script & Invocation:** `esm1p6_ancil.ghg.cmip7_SM_ghg_generate` with `--dataset-version "CR-l-1-1-0"`.
+    * **Target Branch & Namelist:** `${GIT_SM_l_CONFIG_DIR}/atmosphere/namelists` (`&clmchfcg`).
+
+=== "Scenario ln"
+    * **Dataset Versions:** Base `CR-ln-1-1-0` (`v20260327`, `2022-2100`); Extension `CR-ln-ext-1-1-0` (`v20260327`, `2101-2200`).
+    * **Script & Invocation:** `esm1p6_ancil.ghg.cmip7_SM_ghg_generate` with `--dataset-version "CR-ln-1-1-0"`.
+    * **Target Branch & Namelist:** `${GIT_SM_ln_CONFIG_DIR}/atmosphere/namelists` (`&clmchfcg`).
+
 === "Scenario m (Medium)"
     * **Dataset Versions:** Base `CR-m-1-1-0` (`v20260327`, `2022-2100`); Extension `CR-m-ext-1-1-0` (`v20260327`, `2101-2200`).
     * **Script & Invocation:** `esm1p6_ancil.ghg.cmip7_SM_ghg_generate` with `--dataset-version "CR-m-1-1-0"`.
     * **Target Branch & Namelist:** `${GIT_SM_m_CONFIG_DIR}/atmosphere/namelists` (`&clmchfcg`).
+
+=== "Scenario ml"
+    * **Dataset Versions:** Base `CR-ml-1-1-0` (`v20260327`, `2022-2100`); Extension `CR-ml-ext-1-1-0` (`v20260327`, `2101-2200`).
+    * **Script & Invocation:** `esm1p6_ancil.ghg.cmip7_SM_ghg_generate` with `--dataset-version "CR-ml-1-1-0"`.
+    * **Target Branch & Namelist:** `${GIT_SM_ml_CONFIG_DIR}/atmosphere/namelists` (`&clmchfcg`).
 
 === "Scenario vl (Very Low)"
     * **Dataset Versions:** Base `CR-vl-1-1-0` (`v20260327`, `2022-2100`); Extension `CR-vl-ext-1-1-0` (`v20260327`, `2101-2200`).
