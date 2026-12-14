@@ -62,7 +62,7 @@ flowchart TD
         direction LR
         subgraph Inputs["Input Entities (prov:Entity)"]
             direction TB
-            E_Ext[("input4MIPs Volcanic NetCDF<br><code>UOEXETER-CMIP-1-2-0 (fx/climatology)</code>")]:::inputStyle
+            E_Ext[("input4MIPs Volcanic NetCDF<br><code>UOEXETER-CMIP-2-2-1 (fx/climatology)</code>")]:::inputStyle
         end
 
         subgraph Agents["Agents (prov:Agent)"]
@@ -182,8 +182,8 @@ flowchart TD
         direction LR
         subgraph Inputs["Input Entities (prov:Entity)"]
             direction TB
-            E_HI_Ext[("Historical Volcanic NetCDF<br><code>UOEXETER-CMIP-1-2-0 (185001-202312)</code>")]:::inputStyle
-            E_SM_Ext[("ScenarioMIP Volcanic NetCDF<br><code>UOEXETER-ScenarioMIP-1-2-0 (202401-210012)</code>")]:::inputStyle
+            E_HI_Ext[("Historical Volcanic NetCDF<br><code>UOEXETER-CMIP-2-2-1 (175001-202312)</code>")]:::inputStyle
+            E_SM_Ext[("ScenarioMIP Volcanic NetCDF<br><code>UOEXETER-ScenarioMIP-2-2-2 (202201-210012)</code>")]:::inputStyle
         end
 
         subgraph Agents["Agents (prov:Agent)"]
@@ -300,5 +300,5 @@ flowchart TD
 * **3. Input4MIPs Versions & Temporal Metadata:**  
     * Version: `${CMIP7_SM_VOLCANIC_VERSION}` (`UOEXETER-ScenarioMIP-2-2-2`), `${CMIP7_SM_VOLCANIC_VDATE}` (`v20251219`), Date Range: `${CMIP7_SM_VOLCANIC_DATE_RANGE}` (`202201-210012`).
 * **7. Produced File:** `${ESM_SM_VOLCANIC_SAVE_FILENAME}` (`volcts_cmip7.dat`, ASCII table, 1850–2300).
-* **8. Destination Path:** `${VAR.ANCIL_TARGET_PATH}/modern/scen7-h/atmosphere/forcing/${ESM_GRID_DIRNAME}/<DATE>/${ESM_SM_VOLCANIC_SAVE_FILENAME}`.
+* **8. Destination Path:** `${VAR.ANCIL_TARGET_PATH}/modern/scen7-common/atmosphere/forcing/resolution_independent/<DATE>/${ESM_SM_VOLCANIC_SAVE_FILENAME}`.
 * **9. Namelist Updates:** `None (Produces ASCII forcing table)`.
