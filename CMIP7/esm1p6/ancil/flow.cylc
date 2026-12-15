@@ -854,6 +854,8 @@
                   --dataset-date-range {{ quote(CMIP7_SM_SOLAR_DATE_RANGE) }} \
                   {% if EXTEND_SM_SOLAR %}
                   --ext-2150 \
+                  --dataset-ext-vdate {{ quote(CMIP7_SM_EXT_SOLAR_VDATE) }} \
+                  --dataset-ext-date-range {{ quote(CMIP7_SM_EXT_SOLAR_DATE_RANGE) }} \
                   {% endif %}
                   --save-filename {{ quote(ESM_SM_SOLAR_SAVE_FILENAME) }}
               """

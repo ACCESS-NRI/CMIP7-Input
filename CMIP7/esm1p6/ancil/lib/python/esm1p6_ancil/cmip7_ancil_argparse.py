@@ -4,8 +4,6 @@ tasks.
 
 from argparse import ArgumentParser
 
-from cmip7_SM import CMIP7_SM_EXT_2500_END_YEAR, CMIP7_SM_EXT_END_YEAR
-
 
 def dataset_parser():
     """Create an argument parser for CMIP7 input4MIPs dataset identification.
@@ -108,39 +106,44 @@ def common_parser():
     return parser
 
 
-def ext_parser():
+def ext_parser(ext_2500=False):
     """Create an argument parser for ScenarioMIP timeline extension
     parameters.
 
+    Args:
+        ext_2500 (bool, optional): Whether the generator implements the
+            extension to 2500. Only then is ``--ext-2500`` recognised, so a
+            generator that does not implement it rejects the option.
+            Defaults to False.
+
     Returns:
         argparse.ArgumentParser: Parser defining the mutually exclusive
-            extension options (``--ext-2150`` and ``--ext-2500``, which set
-            ``ext_end_year``), override targets (``--end-year``), and
+            extension switches ``--ext-2150`` and, if ``ext_2500`` is set,
+            ``--ext-2500`` (stored as the booleans ``args.ext_2150`` and
+            ``args.ext_2500``), override targets (``--end-year``), and
             extension dataset coordinates for surface and aircraft emissions.
     """
     parser = ArgumentParser(add_help=False)
-    parser.set_defaults(ext_end_year=None)
+    # args.ext_2500 is a boolean even when --ext-2500 is not recognised.
+    parser.set_defaults(ext_2500=False)
     ext_group = parser.add_mutually_exclusive_group()
     ext_group.add_argument(
         "--ext-2150",
-        dest="ext_end_year",
-        action="store_const",
-        const=CMIP7_SM_EXT_END_YEAR,
+        action="store_true",
         help=(
             "Extend forcing from CMIP7_SM_END_YEAR (2100) to "
             "CMIP7_SM_EXT_END_YEAR (2150)"
         ),
     )
-    ext_group.add_argument(
-        "--ext-2500",
-        dest="ext_end_year",
-        action="store_const",
-        const=CMIP7_SM_EXT_2500_END_YEAR,
-        help=(
-            "Extend forcing beyond CMIP7_SM_EXT_END_YEAR (2150) to "
-            "CMIP7_SM_EXT_2500_END_YEAR (2500). Not yet implemented."
-        ),
-    )
+    if ext_2500:
+        ext_group.add_argument(
+            "--ext-2500",
+            action="store_true",
+            help=(
+                "Extend forcing beyond CMIP7_SM_EXT_END_YEAR (2150) to "
+                "CMIP7_SM_EXT_2500_END_YEAR (2500)"
+            ),
+        )
     parser.add_argument(
         "--end-year", type=int, default=None, help="Override target end year"
     )

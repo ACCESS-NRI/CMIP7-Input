@@ -20,20 +20,15 @@ def sm_ext_end_year(args):
         args (argparse.Namespace): Parsed CLI arguments from ``ext_parser``.
 
     Returns:
-        int | None: ``CMIP7_SM_EXT_END_YEAR`` (2150) for ``--ext-2150``, or
-            ``None`` when no extension was requested.
-
-    Raises:
-        NotImplementedError: If ``--ext-2500`` was requested. Writing a file
-            to 2500 under the 2150 filename would overwrite 2150 output, so
-            each forcing must implement its 2500 behaviour and filename
-            before this guard is lifted.
+        int | None: ``CMIP7_SM_EXT_2500_END_YEAR`` (2500) for ``--ext-2500``,
+            ``CMIP7_SM_EXT_END_YEAR`` (2150) for ``--ext-2150``, or ``None``
+            when no extension was requested.
     """
-    if args.ext_end_year == CMIP7_SM_EXT_2500_END_YEAR:
-        raise NotImplementedError(
-            "--ext-2500 is not implemented yet for this generator"
-        )
-    return args.ext_end_year
+    if args.ext_2500:
+        return CMIP7_SM_EXT_2500_END_YEAR
+    if args.ext_2150:
+        return CMIP7_SM_EXT_END_YEAR
+    return None
 
 
 def esm_sm_forcing_save_dirpath(args):

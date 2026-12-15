@@ -4,6 +4,8 @@ import iris
 import numpy as np
 from cmip7_ancil_constants import REAL_MISSING_DATA_INDICATOR
 from cmip7_PI import CMIP7_PI_YEAR
+from iris.cube import CubeList
+from iris.util import equalise_attributes
 
 SOLAR_ARRAY_BEG_YEAR = 1700
 SOLAR_ARRAY_END_YEAR = 2300
@@ -51,6 +53,28 @@ def load_cmip7_solar_cube(path):
     return cubelist.extract_cube(name_constraint)
 
 
+def load_cmip7_solar_cubes(paths):
+    """Load the solar irradiance cube from one or more input4MIPs files.
+
+    Several files, such as the 2022-2299 and 2300-2561 ScenarioMIP solar
+    files, are joined along the time axis. Global attributes that differ
+    between the files (for example history and tracking identifiers) are
+    removed before joining.
+
+    Args:
+        paths (list[pathlib.Path]): Paths to the input4MIPs solar datasets,
+            in time order.
+
+    Returns:
+        iris.cube.Cube: Solar irradiance Iris cube.
+    """
+    cubes = CubeList(load_cmip7_solar_cube(path) for path in paths)
+    if len(cubes) == 1:
+        return cubes[0]
+    equalise_attributes(cubes)
+    return cubes.concatenate_cube()
+
+
 def cmip7_solar_year_mean(
     cube, beg_year, end_year, save_beg_year, save_end_year
 ):
@@ -76,6 +100,8 @@ def cmip7_solar_year_mean(
     for year in year_range:
         year_cons = iris.Constraint(time=lambda cell: cell.point.year == year)
         year_cube = cube.extract(year_cons)
+        if year_cube is None:
+            raise ValueError(f"No solar irradiance data for year {year}")
         year_mean = year_cube.collapsed("time", iris.analysis.MEAN).data
         solar_array[year - save_beg_year] = year_mean
         # Save the year mean for the pre-industrial year.
