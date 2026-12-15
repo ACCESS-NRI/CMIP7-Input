@@ -8,7 +8,7 @@ from cmip7_ancil_argparse import (
 )
 from cmip7_ancil_common import save_ancil, tile_constant_years
 from cmip7_ancil_constants import ANCIL_TODAY
-from cmip7_SM import CMIP7_SM_END_YEAR, CMIP7_SM_EXT_END_YEAR
+from cmip7_SM import CMIP7_SM_END_YEAR, sm_ext_end_year
 from ozone.cmip7_ozone import (
     fix_cmip7_ozone,
     load_cmip7_ozone,
@@ -81,8 +81,9 @@ if __name__ == "__main__":
 
     # Match the ESM1.5 mask
     esm_cube = fix_cmip7_ozone(args, ozone_cube)
-    if args.ext:
-        target_end_year = args.end_year or CMIP7_SM_EXT_END_YEAR
+    ext_end_year = sm_ext_end_year(args)
+    if ext_end_year:
+        target_end_year = args.end_year or ext_end_year
         # Ozone input from UKESM contains 1 padding year at each boundary
         # (e.g. 2021 and 2101). When extending to target_end_year (2150),
         # tile to target_end_year + 1 (2151) to preserve UM end padding.

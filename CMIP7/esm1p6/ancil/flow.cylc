@@ -365,7 +365,7 @@
                 --dataset-air-vdate {{ quote(CMIP7_SM_AEROSOL_AIR_VDATE[SCEN]) }} \
                 --dataset-date-range {{ quote(CMIP7_SM_AEROSOL_DATE_RANGE) }} \
                 {% if EXTEND_SM_CO2[SCEN] %}
-                --ext \
+                --ext-2150 \
                 --dataset-ext-version {{ quote(CMIP7_SM_EXT_AEROSOL_VERSION[SCEN]) }} \
                 --dataset-ext-vdate {{ quote(CMIP7_SM_EXT_AEROSOL_VDATE[SCEN]) }} \
                 --dataset-ext-date-range {{ quote(CMIP7_SM_EXT_AEROSOL_DATE_RANGE) }} \
@@ -515,7 +515,7 @@
                   --dataset-vdate {{ quote(CMIP7_SM_AEROSOL_VDATE[SCEN]) }} \
                   --dataset-date-range {{ quote(CMIP7_SM_AEROSOL_DATE_RANGE) }} \
                   {% if EXTEND_SM_AEROSOL[SCEN] %}
-                  --ext \
+                  --ext-2150 \
                   --dataset-ext-version {{ quote(CMIP7_SM_EXT_AEROSOL_VERSION[SCEN]) }} \
                   --dataset-ext-vdate {{ quote(CMIP7_SM_EXT_AEROSOL_VDATE[SCEN]) }} \
                   --dataset-ext-date-range {{ quote(CMIP7_SM_EXT_AEROSOL_DATE_RANGE) }} \
@@ -539,7 +539,7 @@
                   --dataset-vdate {{ quote(CMIP7_SM_AEROSOL_VDATE[SCEN]) }} \
                   --dataset-date-range {{ quote(CMIP7_SM_AEROSOL_DATE_RANGE) }} \
                   {% if EXTEND_SM_AEROSOL[SCEN] %}
-                  --ext \
+                  --ext-2150 \
                   --dataset-ext-version {{ quote(CMIP7_SM_EXT_AEROSOL_VERSION[SCEN]) }} \
                   --dataset-ext-vdate {{ quote(CMIP7_SM_EXT_AEROSOL_VDATE[SCEN]) }} \
                   --dataset-ext-date-range {{ quote(CMIP7_SM_EXT_AEROSOL_DATE_RANGE) }} \
@@ -563,7 +563,7 @@
                   --dataset-date-range {{ quote(CMIP7_SM_AEROSOL_DATE_RANGE) }} \
                   --esm15-aerosol-version {{ quote(ESM15_AEROSOL_VERSION['PI']) }} \
                   {% if EXTEND_SM_AEROSOL[SCEN] %}
-                  --ext \
+                  --ext-2150 \
                   --dataset-ext-version {{ quote(CMIP7_SM_EXT_AEROSOL_VERSION[SCEN]) }} \
                   --dataset-ext-vdate {{ quote(CMIP7_SM_EXT_AEROSOL_VDATE[SCEN]) }} \
                   --dataset-ext-date-range {{ quote(CMIP7_SM_EXT_AEROSOL_DATE_RANGE) }} \
@@ -666,7 +666,7 @@
                   --dataset-vdate {{ quote(CMIP7_SM_GHG_VDATE[SCEN]) }} \
                   --dataset-date-range {{ quote(CMIP7_SM_GHG_DATE_RANGE) }} \
                   {% if EXTEND_SM_GHG[SCEN] %}
-                  --ext \
+                  --ext-2150 \
                   --dataset-ext-version {{ quote(CMIP7_SM_EXT_GHG_VERSION[SCEN]) }} \
                   --dataset-ext-vdate {{ quote(CMIP7_SM_EXT_GHG_VDATE[SCEN]) }} \
                   --dataset-ext-date-range {{ quote(CMIP7_SM_EXT_GHG_DATE_RANGE) }}
@@ -710,7 +710,7 @@
                   --dataset-vdate {{ quote(CMIP7_SM_NITROGEN_VDATE[SCEN]) }} \
                   --dataset-date-range {{ quote(CMIP7_SM_NITROGEN_DATE_RANGE) }} \
                   {% if EXTEND_SM_NITROGEN[SCEN] %}
-                  --ext \
+                  --ext-2150 \
                   --save-filename {{ quote(ESM_SM_EXT_NITROGEN_SAVE_FILENAME[SCEN]) }}
                   {% else %}
                   --save-filename {{ quote(ESM_SM_NITROGEN_SAVE_FILENAME[SCEN]) }}
@@ -775,7 +775,7 @@
                   --ukesm-ancil-dirpath ${UKESM_OZONE_ANCIL_DIRPATH}/{{ SCEN }} \
                   --ukesm-netcdf-filename {{ quote(UKESM_SM_OZONE_NETCDF_FILENAME) }} \
                   {% if EXTEND_SM_OZONE[SCEN] %}
-                  --ext \
+                  --ext-2150 \
                   --save-filename {{ quote(ESM_SM_EXT_OZONE_SAVE_FILENAME[SCEN]) }}
                   {% else %}
                   --save-filename {{ quote(ESM_SM_OZONE_SAVE_FILENAME[SCEN]) }}
@@ -853,7 +853,7 @@
                   --dataset-vdate {{ quote(CMIP7_SM_SOLAR_VDATE) }} \
                   --dataset-date-range {{ quote(CMIP7_SM_SOLAR_DATE_RANGE) }} \
                   {% if EXTEND_SM_SOLAR %}
-                  --ext \
+                  --ext-2150 \
                   {% endif %}
                   --save-filename {{ quote(ESM_SM_SOLAR_SAVE_FILENAME) }}
               """
@@ -904,7 +904,7 @@
                   --dataset-vdate {{ quote(CMIP7_SM_VOLCANIC_VDATE) }} \
                   --dataset-date-range {{ quote(CMIP7_SM_VOLCANIC_DATE_RANGE) }} \
                   {% if EXTEND_SM_VOLCANIC %}
-                  --ext \
+                  --ext-2150 \
                   {% endif %}
                   --save-filename {{ quote(ESM_SM_VOLCANIC_SAVE_FILENAME) }}
               """

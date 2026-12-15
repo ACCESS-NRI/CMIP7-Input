@@ -4,6 +4,8 @@ tasks.
 
 from argparse import ArgumentParser
 
+from cmip7_SM import CMIP7_SM_EXT_2500_END_YEAR, CMIP7_SM_EXT_END_YEAR
+
 
 def dataset_parser():
     """Create an argument parser for CMIP7 input4MIPs dataset identification.
@@ -107,22 +109,36 @@ def common_parser():
 
 
 def ext_parser():
-    """Create an argument parser for ScenarioMIP timeline extension (2022-2150)
+    """Create an argument parser for ScenarioMIP timeline extension
     parameters.
 
     Returns:
-        argparse.ArgumentParser: Parser defining extension toggles (``--ext``),
-            override targets (``--end-year``), and extension dataset
-            coordinates for surface and aircraft emissions.
+        argparse.ArgumentParser: Parser defining the mutually exclusive
+            extension options (``--ext-2150`` and ``--ext-2500``, which set
+            ``ext_end_year``), override targets (``--end-year``), and
+            extension dataset coordinates for surface and aircraft emissions.
     """
     parser = ArgumentParser(add_help=False)
-    parser.add_argument(
-        "--ext",
-        action="store_true",
-        default=False,
+    parser.set_defaults(ext_end_year=None)
+    ext_group = parser.add_mutually_exclusive_group()
+    ext_group.add_argument(
+        "--ext-2150",
+        dest="ext_end_year",
+        action="store_const",
+        const=CMIP7_SM_EXT_END_YEAR,
         help=(
             "Extend forcing from CMIP7_SM_END_YEAR (2100) to "
             "CMIP7_SM_EXT_END_YEAR (2150)"
+        ),
+    )
+    ext_group.add_argument(
+        "--ext-2500",
+        dest="ext_end_year",
+        action="store_const",
+        const=CMIP7_SM_EXT_2500_END_YEAR,
+        help=(
+            "Extend forcing beyond CMIP7_SM_EXT_END_YEAR (2150) to "
+            "CMIP7_SM_EXT_2500_END_YEAR (2500). Not yet implemented."
         ),
     )
     parser.add_argument(

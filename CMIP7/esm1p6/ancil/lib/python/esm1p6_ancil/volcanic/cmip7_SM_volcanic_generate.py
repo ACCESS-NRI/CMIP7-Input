@@ -6,7 +6,7 @@ from cmip7_ancil_argparse import (
     pad_parser,
     path_parser,
 )
-from cmip7_SM import CMIP7_SM_EXT_END_YEAR, esm_sm_forcing_save_dirpath
+from cmip7_SM import esm_sm_forcing_save_dirpath, sm_ext_end_year
 from volcanic.cmip7_PI_volcanic_generate import (
     average_stratospheric_aerosol_optical_depth,
     cmip7_pi_volcanic_filename,
@@ -84,12 +84,13 @@ def save_sm_stratospheric_aerosol_optical_depth(
         pi_mean_saod (float): Pre-industrial mean SAOD constant value for
             padding early years.
     """
+    ext_end_year = sm_ext_end_year(args)
     target_end_year = (
-        (args.end_year or CMIP7_SM_EXT_END_YEAR)
-        if args.ext
+        (args.end_year or ext_end_year)
+        if ext_end_year
         else CMIP7_SM_VOLCANIC_END_YEAR
     )
-    hold_constant = args.ext
+    hold_constant = ext_end_year is not None
 
     if args.pad:
         save_stratospheric_aerosol_optical_depth(

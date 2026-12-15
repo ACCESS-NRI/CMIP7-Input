@@ -4,7 +4,7 @@ from pathlib import Path
 from cmip7_ancil_argparse import common_parser, ext_parser
 from cmip7_ancil_common import extend_years, tile_constant_years
 from cmip7_ancil_constants import ANCIL_TODAY
-from cmip7_SM import CMIP7_SM_END_YEAR, CMIP7_SM_EXT_END_YEAR
+from cmip7_SM import CMIP7_SM_END_YEAR, sm_ext_end_year
 from nitrogen.cmip7_nitrogen import (
     cmip7_nitrogen_dirpath,
     load_cmip7_nitrogen,
@@ -89,8 +89,9 @@ if __name__ == "__main__":
 
     # Regrid to match the ESM1.5 mask and extend the time series
     esm_cube = regrid_cmip7_nitrogen(args, nitrogen_cube)
-    if args.ext:
-        target_end_year = args.end_year or CMIP7_SM_EXT_END_YEAR
+    ext_end_year = sm_ext_end_year(args)
+    if ext_end_year:
+        target_end_year = args.end_year or ext_end_year
         esm_cube = tile_constant_years(
             esm_cube, CMIP7_SM_END_YEAR, target_end_year
         )

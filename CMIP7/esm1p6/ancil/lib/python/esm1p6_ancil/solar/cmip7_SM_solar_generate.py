@@ -7,8 +7,8 @@ from cmip7_ancil_argparse import (
 )
 from cmip7_SM import (
     CMIP7_SM_END_YEAR,
-    CMIP7_SM_EXT_END_YEAR,
     esm_sm_forcing_save_dirpath,
+    sm_ext_end_year,
 )
 from solar.cmip7_solar import (
     cmip7_solar_dirpath,
@@ -52,10 +52,9 @@ def cmip7_sm_solar_save(args, cube):
             and output options.
         cube (iris.cube.Cube): Loaded ScenarioMIP solar irradiance cube.
     """
+    ext_end_year = sm_ext_end_year(args)
     target_end_year = (
-        (args.end_year or CMIP7_SM_EXT_END_YEAR)
-        if args.ext
-        else CMIP7_SM_END_YEAR
+        (args.end_year or ext_end_year) if ext_end_year else CMIP7_SM_END_YEAR
     )
 
     save_dirpath = esm_sm_forcing_save_dirpath(args)

@@ -4,16 +4,13 @@ from cmip7_ancil_argparse import dataset_parser, ext_parser, path_parser
 from cmip7_SM import (
     CMIP7_SM_BEG_YEAR,
     CMIP7_SM_END_YEAR,
-    CMIP7_SM_EXT_END_YEAR,
+    sm_ext_end_year,
 )
 from ghg.cmip7_ghg import GHG_MOLAR_MASS
 from ghg.cmip7_ghg_series import (
     cmip7_ghg_update_namelists_file,
     load_cmip7_ghg_series_mmr,
 )
-
-# Model time interpolation requires an extra year
-CMIP7_SM_EXT_GHG_END_YEAR = CMIP7_SM_EXT_END_YEAR + 1
 
 
 def parse_args():
@@ -39,9 +36,11 @@ def parse_args():
 if __name__ == "__main__":
     args = parse_args()
 
+    ext_end_year = sm_ext_end_year(args)
+    # Model time interpolation requires an extra year
     target_end_year = (
-        (args.end_year or CMIP7_SM_EXT_GHG_END_YEAR)
-        if args.ext
+        (args.end_year or (ext_end_year + 1))
+        if ext_end_year
         else CMIP7_SM_END_YEAR
     )
 
@@ -53,7 +52,7 @@ if __name__ == "__main__":
             ghg,
             CMIP7_SM_BEG_YEAR,
             target_end_year,
-            ext=args.ext,
+            ext=ext_end_year is not None,
         )
         ghg_mmr_dict[ghg] = series
 

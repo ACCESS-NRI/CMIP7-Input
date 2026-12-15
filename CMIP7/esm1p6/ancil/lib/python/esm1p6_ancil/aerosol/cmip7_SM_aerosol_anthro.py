@@ -12,7 +12,7 @@ from cmip7_ancil_common import (
     fix_coords,
     interpolate_monthly,
 )
-from cmip7_SM import CMIP7_SM_BEG_YEAR, CMIP7_SM_END_YEAR, CMIP7_SM_EXT_END_YEAR
+from cmip7_SM import CMIP7_SM_BEG_YEAR, CMIP7_SM_END_YEAR, sm_ext_end_year
 from iris.util import equalise_attributes, unify_time_units
 
 
@@ -190,11 +190,12 @@ def load_cmip7_sm_aerosol_air_anthro(args, species):
     target_end_year = CMIP7_SM_END_YEAR
     ext_cube = None
 
-    if args.ext:
+    ext_end_year = sm_ext_end_year(args)
+    if ext_end_year:
         ext_version = args.dataset_air_ext_version
         ext_vdate = args.dataset_air_ext_vdate
         ext_date_range = args.dataset_air_ext_date_range
-        target_end_year = args.end_year or CMIP7_SM_EXT_END_YEAR
+        target_end_year = args.end_year or ext_end_year
         ext_path = cmip7_sm_aerosol_air_ext_anthro_filepath(
             args, species, ext_date_range, ext_version, ext_vdate
         )
@@ -245,11 +246,12 @@ def load_cmip7_sm_aerosol_anthro(args, species, collapse_sector=False):
     target_end_year = CMIP7_SM_END_YEAR
     ext_cube = None
 
-    if args.ext:
+    ext_end_year = sm_ext_end_year(args)
+    if ext_end_year:
         ext_version = args.dataset_ext_version
         ext_vdate = args.dataset_ext_vdate
         ext_date_range = args.dataset_ext_date_range
-        target_end_year = args.end_year or CMIP7_SM_EXT_END_YEAR
+        target_end_year = args.end_year or ext_end_year
         ext_path = cmip7_sm_aerosol_ext_anthro_filepath(
             args, species, ext_date_range, ext_version, ext_vdate
         )

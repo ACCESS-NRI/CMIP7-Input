@@ -19,7 +19,7 @@ from cmip7_ancil_common import (
     save_ancil,
     set_coord_system,
 )
-from cmip7_SM import CMIP7_SM_BEG_YEAR, CMIP7_SM_END_YEAR, CMIP7_SM_EXT_END_YEAR
+from cmip7_SM import CMIP7_SM_BEG_YEAR, CMIP7_SM_END_YEAR, sm_ext_end_year
 from iris.util import equalise_attributes, unify_time_units
 
 
@@ -306,11 +306,12 @@ def load_cmip7_sm_aerosol_biomass(args, species):
     target_end_year = CMIP7_SM_END_YEAR
     ext_cube = None
 
-    if args.ext:
+    ext_end_year = sm_ext_end_year(args)
+    if ext_end_year:
         ext_version = args.dataset_ext_version
         ext_vdate = args.dataset_ext_vdate
         ext_date_range = args.dataset_ext_date_range
-        target_end_year = args.end_year or CMIP7_SM_EXT_END_YEAR
+        target_end_year = args.end_year or ext_end_year
         ext_filepath = cmip7_sm_aerosol_biomass_ext_filepath(
             args, species, ext_date_range, ext_version, ext_vdate
         )
