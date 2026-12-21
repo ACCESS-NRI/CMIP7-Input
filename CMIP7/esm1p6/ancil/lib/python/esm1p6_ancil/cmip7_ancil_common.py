@@ -96,7 +96,9 @@ def set_gregorian(var, replace_bounds=False):
             place.
         replace_bounds (bool, optional): If True, replaces existing monthly
             bounds with reconstructed first-of-month to first-of-next-month
-            intervals. Defaults to False.
+            intervals, each bound at 00:00 whatever the time of day of the
+            point. Consecutive months then share their bounds exactly, as ANTS
+            requires. The time points are not changed. Defaults to False.
     """
     # Change the calendar to Gregorian for the model
     time = var.coord("time")
@@ -116,9 +118,9 @@ def set_gregorian(var, replace_bounds=False):
                 date.year,
                 date.month,
                 1,
-                date.hour,
-                date.minute,
-                date.second,
+                0,
+                0,
+                0,
             )
             tbnds[i][0] = newunits.date2num(beg_date)
             if date.month == 12:
@@ -131,9 +133,9 @@ def set_gregorian(var, replace_bounds=False):
                 end_year,
                 end_month,
                 1,
-                date.hour,
-                date.minute,
-                date.second,
+                0,
+                0,
+                0,
             )
             tbnds[i][1] = newunits.date2num(end_date)
         else:
@@ -487,8 +489,10 @@ def save_ancil(
         cubes (iris.cube.Cube or list of iris.cube.Cube): Cube(s) to serialize.
         save_dirpath (pathlib.Path): Target directory path.
         save_filename (str): Name of destination .anc file.
-        gregorian (bool, optional): If True, sets time_type=1 (Gregorian) and
-            converts time coordinates. Defaults to True.
+        gregorian (bool, optional): If True, converts time coordinates to the
+            proleptic Gregorian calendar and sets the ``time_type`` cube
+            attribute to 1. ANTS does not read that attribute: it infers the
+            time type from the time coordinate. Defaults to True.
         replace_bounds (bool, optional): If True, reconstructs monthly bounds
             intervals. Defaults to False.
     """
