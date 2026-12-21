@@ -90,10 +90,17 @@ def _monthly_cube(calendar, points):
         ]
     else:
         dates = [beg + (end - beg) / 2 for beg, end in zip(begs, ends)]
+    # Use float64 as files do. ``date2num`` returns integers for whole days,
+    # and ``set_gregorian`` copies the dtype of the bounds, so integer bounds
+    # would silently truncate a 12:00 bound to 00:00 and hide the problem.
     time = iris.coords.DimCoord(
-        np.array([units.date2num(date) for date in dates]),
+        np.array([units.date2num(date) for date in dates], dtype=np.float64),
         bounds=np.array(
-            [[units.date2num(b), units.date2num(e)] for b, e in zip(begs, ends)]
+            [
+                [units.date2num(b), units.date2num(e)]
+                for b, e in zip(begs, ends)
+            ],
+            dtype=np.float64,
         ),
         standard_name="time",
         units=units,
@@ -177,7 +184,11 @@ def test_points_at_mixed_hours_give_contiguous_bounds(calendar):
     """Monthly midpoints fall at 12:00 or 00:00; the rebuilt bounds must still
     be contiguous and start at 00:00 on the 1st (#182)."""
     cube, dates, _, _ = _monthly_cube(calendar, "midpoint")
+    time = cube.coord("time")
     assert {date.hour for date in dates} == {0, 12}
+    # What iris stored, not only the dates that were put in.
+    assert {d.hour for d in time.units.num2date(time.points)} == {0, 12}
+    assert time.bounds.dtype == np.float64
     set_gregorian(cube, replace_bounds=True)
     bounds = cube.coord("time").bounds
     assert _exactly_contiguous(bounds)
